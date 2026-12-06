@@ -88,7 +88,7 @@ input[type=range]{width:100%;accent-color:var(--on)}
    <div class="g2" id="cols"></div></section>
   <section class="card"><h2>Finish</h2>
    <div class="g2"><label>Grout width <b id="vg"></b><input type="range" id="g" min="0" max="22"></label><label>Glaze sheen <b id="vl"></b><input type="range" id="gl" min="0" max="100"></label></div>
-   <div class="row"><label class="chk"><input type="checkbox" id="frame">Border frieze</label><label class="chk"><input type="checkbox" id="grid">Grout grid</label><label class="chk"><input type="checkbox" id="center">Crescent &amp; star centre</label></div>
+   <div class="row"><label class="chk"><input type="checkbox" id="frame">Border frieze</label><label class="chk"><input type="checkbox" id="grid">Sebka net</label><label class="chk"><input type="checkbox" id="center">Crescent &amp; star centre</label></div>
    <div class="g2"><label>Centre letters (optional)<input type="text" id="mono" maxlength="3"></label><label>Caption<input type="text" id="cap" maxlength="40"></label>
    <label>Error correction<select id="ecc"><option value="H">High · 30% (best with centre)</option><option value="Q">Quartile · 25%</option><option value="M">Medium · 15%</option><option value="L">Low · 7%</option></select></label></div></section>
  </div>
@@ -460,15 +460,20 @@ function tile(s,x,y,h){
  if(s=='kabyle')return P([-1,-1],[1,-1],[.2,0],[1,1],[-1,1],[-.2,0]);
  if(s=='mzab')return P([-.36,-1],[.36,-1],[.36,-.36],[1,-.36],[1,.36],[.36,.36],[.36,1],[-.36,1],[-.36,.36],[-1,.36],[-1,-.36],[-.36,-.36]);
  if(s=='qalaa')return`M${f(x-h)} ${f(y+h)}L${f(x-h)} ${f(y-.1*h)}A${f(h)} ${f(h)} 0 0 1 ${f(x+h)} ${f(y-.1*h)}L${f(x+h)} ${f(y+h)}Z`;
+ if(s=='shems'){const a=[];for(let i=0;i<24;i++){const t=-Math.PI/2+i*Math.PI/12,r=i%2?h*.62:h*1.12;a.push([x+r*Math.cos(t),y+r*Math.sin(t)])}return pts(a)}
+ if(s=='tessera')return P([-.92,-.92],[.92,-.92],[.92,.92],[-.92,.92]);
+ if(s=='lale')return P([-.8,-1],[-.38,-.3],[0,-1.1],[.38,-.3],[.8,-1],[.92,.2],[0,1.05],[-.92,.2]);
+ if(s=='tabzimt')return P([0,-.86],[.86,.64],[-.86,.64])+circ(x,y-.86*h,.22*h)+circ(x+.86*h,y+.64*h,.22*h)+circ(x-.86*h,y+.64*h,.22*h);
+ if(s=='khamsa'){const R=(a,b,c,d)=>P([a,c],[b,c],[b,d],[a,d]);return R(-.62,.62,0,.95)+R(-.12,.12,-1.05,.05)+R(.24,.44,-.82,.05)+R(-.44,-.24,-.82,.05)+P([.5,0],[.84,-.58],[1,-.45],[.82,.6],[.5,.6])+P([-.5,0],[-.5,.6],[-.82,.6],[-1,-.45],[-.84,-.58])}
  return P([-.4,-1],[.4,-1],[1,-.4],[1,.4],[.4,1],[-.4,1],[-1,.4],[-1,-.4]);
 }
 const OPT={
- t:['Tile cut',[['khatam','Khatam star · Tlemcen'],['kronfla','Kronfla clove · Constantine'],['sebka','Sebka lozenge · Mansourah'],['casbah','Casbah faience · Alger'],['kabyle','Bow-tie · Kabylie'],['mzab','Cross · M’zab'],['qalaa','Arch · Qal‘a Beni Hammad']]],
- r:['Colour rhythm',[['diagonal','Tlemcen diagonal'],['radial','Rosace'],['tapis','M’zab carpet'],['zigzag','Aurès zigzag'],['checker','Kabyle damier'],['solid','Single glaze']]],
- fi:['Corner finders',[['khatam','Khatam'],['kronfla','Kronfla'],['casbah','Casbah'],['qalaa','Arch'],['sebka','Lozenge']]],
- b:['Border frieze',[['stars','Khatam stars'],['sebka','Sebka lozenges'],['zigzag','Kabyle bow-ties'],['arches','Hammadid arches']]]};
+ t:['Tile cut',[['khatam','Khatam star · Tlemcen'],['kronfla','Kronfla clove · Constantine'],['sebka','Sebka lozenge · Mansourah'],['casbah','Casbah faience · Alger'],['kabyle','Bow-tie · Kabylie'],['mzab','Cross · M’zab'],['qalaa','Arch · Qal‘a Beni Hammad'],['khamsa','Hand of Fatima · Khamsa'],['tabzimt','Fibula (tabzimt) · Beni Yenni'],['lale','Tulip · Alger faience'],['shems','Rising sun · emblem'],['tessera','Tessera · Timgad']]],
+ r:['Colour rhythm',[['diagonal','Tlemcen diagonal'],['radial','Rosace'],['tapis','M’zab carpet'],['zigzag','Aurès zigzag'],['checker','Kabyle damier'],['sebkaw','Sebka weave'],['flag','National flag split'],['solid','Single glaze']]],
+ fi:['Corner finders',[['khatam','Khatam'],['kronfla','Kronfla'],['casbah','Casbah'],['qalaa','Arch'],['sebka','Lozenge'],['shems','Sun']]],
+ b:['Border frieze',[['stars','Khatam stars'],['sebka','Sebka lozenges'],['zigzag','Kabyle bow-ties'],['arches','Hammadid arches'],['guilloche','Roman guilloche · Timgad'],['lale','Alger tulips'],['khamsa','Khamsa hands']]]};
 const PR=[
-['dzayer','Dzayer','الجزائر','National colours','#006233','#d21034','#d21034','#b8862b','#fbf9f3','khatam','khatam','radial','stars',7,70,'الجزائر · Algérie'],
+['dzayer','Dzayer','الجزائر','National colours','#006233','#d21034','#d21034','#b8862b','#fbf9f3','khatam','khatam','flag','stars',7,70,'الجزائر · Algérie'],
 ['tlemcen','Tlemcen','تلمسان','Mansourah zellij','#0d4f3c','#1d5fa3','#8a5a14','#c9962f','#faf7ee','khatam','khatam','diagonal','sebka',6,75,'تلمسان · Tlemcen'],
 ['constantine','Constantine','قسنطينة','Ahmed Bey palace','#17406f','#1c7a84','#a0402a','#c9962f','#fbf8f1','kronfla','kronfla','diagonal','stars',7,68,'قسنطينة · Constantine'],
 ['alger','Alger','الجزائر العاصمة','Casbah faience','#1f4c8f','#9a6b0e','#0f6b4f','#d9a21b','#faf7ee','casbah','casbah','checker','sebka',8,66,'القصبة · Alger'],
@@ -476,7 +481,12 @@ const PR=[
 ['mzab','Ghardaïa','غرداية','M’zab carpets','#7a3f1d','#2f6f86','#b0562a','#c9962f','#fbf6ea','mzab','sebka','tapis','sebka',8,45,'غرداية · Ghardaïa'],
 ['hoggar','Hoggar','الأهقار','Tuareg indigo','#1a2760','#3a4f9a','#a8701a','#d9a21b','#fbf8f1','sebka','sebka','checker','zigzag',7,55,'الأهقار · Hoggar'],
 ['qalaa','Qal‘a','قلعة بني حماد','Hammadid, 11th c.','#7a2d1a','#1f5d3a','#5a2013','#c58b2a','#f9f4ea','qalaa','qalaa','diagonal','arches',8,50,'قلعة بني حماد'],
-['aures','Aurès','الأوراس','Chaoui weaving','#8e1b22','#23211f','#8e1b22','#b8862b','#faf6ee','mzab','casbah','zigzag','zigzag',8,35,'الأوراس · Aurès']
+['aures','Aurès','الأوراس','Chaoui weaving','#8e1b22','#23211f','#8e1b22','#b8862b','#faf6ee','mzab','casbah','zigzag','zigzag',8,35,'الأوراس · Aurès'],
+['timgad','Timgad','تيمقاد','Roman mosaics','#2b2623','#a2412a','#a2412a','#b8862b','#f7f0e1','tessera','casbah','checker','guilloche',6,40,'تيمقاد · Timgad'],
+['sahara','Sahara','الصحراء','Red oasis of Timimoun','#8a3b1f','#2f5a2a','#a8701a','#d9a21b','#fbf3e4','shems','shems','radial','khamsa',7,60,'الصحراء · Sahara'],
+['khamsa','Khamsa','الخمسة','Protective charm','#17406f','#1c7a84','#17406f','#c9962f','#fbf8f1','khamsa','khatam','tapis','khamsa',9,65,'الخمسة · Khamsa'],
+['lale','Alger blooms','ورود الجزائر','Ottoman-era faience','#1f4c8f','#0f6b4f','#b0392b','#d9a21b','#fbf9f2','lale','casbah','diagonal','lale',8,70,'القصبة · Alger'],
+['tabzimt','Beni Yenni','بني يني','Silver fibula','#1c4f4a','#c2452d','#1e3f78','#d9a21b','#fbf8f1','tabzimt','sebka','sebkaw','zigzag',7,75,'بني يني · Kabylie']
 ].map(([id,n,ar,o,p,s,fn,gd,bg,t,fi,r,b,g,gl,cap])=>({id,n,ar,o,p,s,fn,gd,bg,t,fi,r,b,g,gl,cap}));
 const esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
 const TABS={
@@ -609,7 +619,29 @@ Hammadid, 11th c.|Hammadide, XIᵉ s.|حمادي، القرن 11
 Chaoui weaving|Tissage chaoui|النسيج الشاوي
 © 2026 Boukelia Abdelbasset. All rights reserved.|© 2026 Boukelia Abdelbasset. Tous droits réservés.|© 2026 Boukelia Abdelbasset — جميع الحقوق محفوظة
 Designed and developed by Boukelia Abdelbasset|Conçu et développé par Boukelia Abdelbasset|تصميم وتطوير Boukelia Abdelbasset
-QR encoder adapted from Project Nayuki (MIT licence).|Encodeur QR adapté de Project Nayuki (licence MIT).|مشفّر QR مقتبس من Project Nayuki (رخصة MIT).`.split('\n').forEach(l=>{const a=l.split('|');if(a[0])D[a[0]]=[a[1],a[2]]});
+QR encoder adapted from Project Nayuki (MIT licence).|Encodeur QR adapté de Project Nayuki (licence MIT).|مشفّر QR مقتبس من Project Nayuki (رخصة MIT).
+Hand of Fatima · Khamsa|Main de Fatima · Khamsa|يد فاطمة · الخمسة
+Fibula (tabzimt) · Beni Yenni|Fibule (tabzimt) · Beni Yenni|فيبولا (تابزيمت) · بني يني
+Tulip · Alger faience|Tulipe · faïence d’Alger|توليب · خزف الجزائر
+Rising sun · emblem|Soleil levant · emblème|الشمس المشرقة · الشعار
+Tessera · Timgad|Tesselle · Timgad|قطعة فسيفساء · تيمقاد
+Sebka weave|Tissage sebka|نسج السبكة
+National flag split|Partage du drapeau|تقسيم العلم
+Sun|Soleil|شمس
+Roman guilloche · Timgad|Guillochis romain · Timgad|ضفيرة رومانية · تيمقاد
+Alger tulips|Tulipes d’Alger|توليب الجزائر
+Khamsa hands|Mains khamsa|أيادي الخمسة
+Sebka net|Filet sebka|شبكة السبكة
+Timgad|Timgad|تيمقاد
+Sahara|Sahara|الصحراء
+Khamsa|Khamsa|الخمسة
+Alger blooms|Fleurs d’Alger|ورود الجزائر
+Beni Yenni|Beni Yenni|بني يني
+Roman mosaics|Mosaïques romaines|فسيفساء رومانية
+Red oasis of Timimoun|Oasis rouge de Timimoun|الواحة الحمراء تيميمون
+Protective charm|Talisman protecteur|تميمة الحماية
+Ottoman-era faience|Faïence de l’époque ottomane|خزف العهد العثماني
+Silver fibula|Fibule en argent|فيبولا فضية`.split('\n').forEach(l=>{const a=l.split('|');if(a[0])D[a[0]]=[a[1],a[2]]});
 const T=s=>LI&&D[s]?D[s][LI-1]:s,orig=new WeakMap();
 function tr(root=document.body){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue,k=(orig.get(n)||v).trim();if(D[k]){orig.set(n,k);n.nodeValue=v.replace(v.trim(),LI?D[k][LI-1]:k)}}}
 function setLang(l){LI=LG.indexOf(l);const h=document.documentElement;h.lang=l;h.dir=l=='ar'?'rtl':'ltr';tr();document.title=T('Zellidje QR · Algerian tilework QR codes');document.querySelectorAll('#lang .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==l));try{localStorage.setItem('zq-lang',l)}catch(e){}draw()}
@@ -618,19 +650,20 @@ const prim=(r,c,n)=>{const m=(n-1)/2;
  switch(state.r){case'solid':return 1;case'checker':return(r+c)%2==0;
  case'radial':return Math.floor(Math.hypot(r-m,c-m)/2.6)%2==0;
  case'tapis':return Math.floor((Math.abs(r-m)+Math.abs(c-m))/2.4)%2==0;
- case'zigzag':return(r+Math.abs((c+3)%6-3))%6<3;
+ case'zigzag':return(r+Math.abs((c+3)%6-3))%6<3;case'sebkaw':return((r+c)%6<3)==((r-c+60)%6<3);case'flag':return c<n/2;
  default:return(r+c)%4<2}};
-const finder=(ox,oy,c)=>{const o=c*7,cx=ox+o/2,cy=oy+o/2,rx={khatam:1.1,kronfla:.85,casbah:1.7,qalaa:2.3,sebka:.4}[state.fi]*c;
+const finder=(ox,oy,c)=>{const o=c*7,cx=ox+o/2,cy=oy+o/2,rx=({khatam:1.1,kronfla:.85,casbah:1.7,qalaa:2.3,sebka:.4}[state.fi]||1)*c;
  return`<rect x="${f(ox)}" y="${f(oy)}" width="${f(o)}" height="${f(o)}" rx="${f(rx)}" fill="${state.p}"/><rect x="${f(ox+c)}" y="${f(oy+c)}" width="${f(5*c)}" height="${f(5*c)}" rx="${f(rx*.6)}" fill="${state.bg}"/><path d="${tile(state.fi,cx,cy,1.5*c)}" fill="${state.fn}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.4*c)}" fill="${state.gd}"/>`};
 function frieze(W,H,t){
- const key={stars:'khatam',sebka:'sebka',zigzag:'kabyle',arches:'qalaa'}[state.b],mb=t/2+1;
+ const key={stars:'khatam',sebka:'sebka',zigzag:'kabyle',arches:'qalaa',lale:'lale',khamsa:'khamsa'}[state.b],mb=t/2+1;
  let o=`<rect width="${W}" height="${H}" rx="26" fill="${state.bg}"/><rect x="8" y="8" width="${W-16}" height="${H-16}" rx="20" fill="none" stroke="${state.p}" stroke-width="3.5"/><rect x="${t-6}" y="${t-6}" width="${W-2*t+12}" height="${H-2*t+12}" rx="12" fill="none" stroke="${state.gd}" stroke-width="2.2"/>`;
  const u=(x,y,i,rot)=>`<g transform="rotate(${rot} ${f(x)} ${f(y)})"><path d="${tile(key,x,y,8.2)}" fill="${i%2?state.s:state.p}"/><circle cx="${f(x)}" cy="${f(y)}" r="2.1" fill="${i%2?state.bg:state.gd}"/></g>`;
  const nx=Math.floor((W-2*t)/28),sx=(W-(nx-1)*28)/2,ny=Math.floor((H-2*t)/28),sy=(H-(ny-1)*28)/2;
- for(let i=0;i<nx;i++){o+=u(sx+i*28,mb,i,0)+u(sx+i*28,H-mb,i+1,180)}
- for(let i=0;i<ny;i++){o+=u(mb,sy+i*28,i+1,270)+u(W-mb,sy+i*28,i,90)}
+ if(state.b=='guilloche')o+=braid(W,H,mb);for(let i=0;i<nx&&state.b!='guilloche';i++){o+=u(sx+i*28,mb,i,0)+u(sx+i*28,H-mb,i+1,180)}
+ for(let i=0;i<ny&&state.b!='guilloche';i++){o+=u(mb,sy+i*28,i+1,270)+u(W-mb,sy+i*28,i,90)}
  for(const[x,y]of[[mb,mb],[W-mb,mb],[mb,H-mb],[W-mb,H-mb]])o+=`<path d="${tile('khatam',x,y,12)}" fill="${state.fn}"/><circle cx="${f(x)}" cy="${f(y)}" r="3.4" fill="${state.gd}"/>`;
  return o}
+function braid(W,H,m){const t=44,wv=(x,y,len,rot)=>{const k=Math.floor(len/14),a='M0 0q7 -14 14 0'+'t14 0'.repeat(k-1),b='M0 0q7 14 14 0'+'t14 0'.repeat(k-1),s=(d,c)=>`<path d="${d}" fill="none" stroke="${state.bg}" stroke-width="8.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>`;return`<g transform="translate(${x} ${y}) rotate(${rot})">${s(a,state.p)}${s(b,state.s)}</g>`};const lh=W-2*t,lv=H-2*t;return wv(t,m,lh,0)+wv(t,H-m,lh,0)+wv(m,t,lv,90)+wv(W-m,t,lv,90)}
 function emblem(cx,cy,e){
  const mid=state.mono.trim()?`<text x="${f(cx)}" y="${f(cy+e*.3)}" text-anchor="middle" font-family="Reem Kufi,Amiri,serif" font-weight="700" font-size="${f(e*.9)}" fill="${state.bg}">${xe(state.mono.trim())}</text>`
  :`<circle cx="${f(cx-.06*e)}" cy="${f(cy)}" r="${f(.56*e)}" fill="${state.bg}"/><circle cx="${f(cx+.08*e)}" cy="${f(cy)}" r="${f(.46*e)}" fill="${state.p}"/><path d="${pts(star(cx+.22*e,cy,.27*e,.42))}" fill="${state.bg}"/>`;
@@ -641,7 +674,7 @@ function build(){
  for(let r=0;r<n;r++)for(let q=0;q<n;q++){
   if(!qr.modules[r][q]||(r<7&&q<7)||(r<7&&q>=n-7)||(r>=n-7&&q<7)||(cl&&Math.abs(r-m)<cl&&Math.abs(q-m)<cl))continue;
   const d=tile(state.t,ox+(q+.5)*c,oy+(r+.5)*c,h);if(prim(r,q,n))A+=d;else B+=d}
- let g='';if(state.grid){for(let i=0;i<=n;i++)g+=`M${f(ox+i*c)} ${oy}V${oy+qp}M${ox} ${f(oy+i*c)}H${ox+qp}`;g=`<path d="${g}" stroke="${state.p}" stroke-opacity=".06" stroke-width=".7" fill="none"/>`}
+ let g='';if(state.grid){for(let d=-qp;d<=2*qp;d+=4*c){if(d<=qp){const a=Math.max(0,-d),b=Math.max(0,d),e=Math.min(qp,qp-d),q2=Math.min(qp,qp+d);g+=`M${f(ox+b)} ${f(oy+a)}L${f(ox+q2)} ${f(oy+e)}`}if(d>=0){const s2=Math.min(d,qp),u2=Math.max(0,d-qp);g+=`M${f(ox+s2)} ${f(oy+u2)}L${f(ox+u2)} ${f(oy+s2)}`}}g=`<path d="${g}" stroke="${state.p}" stroke-opacity=".13" stroke-width="1" fill="none"/>`}
  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="QR code in Algerian tilework"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="${ox}" y1="${oy}" x2="${ox+qp}" y2="${oy+qp}"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>`
  +(state.frame?frieze(W,H,ft):`<rect width="${W}" height="${H}" rx="20" fill="${state.bg}"/>`)+g
  +`<path d="${A}" fill="${state.p}"/><path d="${B}" fill="${state.s}"/><path d="${A+B}" fill="url(#gl)" opacity="${f(state.gl/100*.5)}"/>`
