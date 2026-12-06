@@ -86,6 +86,30 @@ input[type=range]{width:100%;accent-color:var(--on)}
 .ex .btn.p{background:var(--on);border-color:var(--on);color:#fff;font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#10241a;color:#fff;padding:10px 18px;border-radius:10px;transition:.25s;z-index:9}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.flag{height:8px;background:linear-gradient(90deg,#006233 0%,#006233 50%,#ffffff 50%,#ffffff 100%);border-bottom:2px solid #d21034;box-shadow:0 2px 0 #b8862b66}
+.hero{position:relative;overflow:hidden;border-radius:18px;margin-bottom:18px;padding:22px 24px;background:linear-gradient(135deg,#073b26 0%,#0d4f38 48%,#13395e 100%);color:#fbf8ef;border:1.5px solid #c5922e;box-shadow:0 14px 32px -14px rgba(7,35,22,.45),inset 0 0 0 4px rgba(7,59,38,.55),inset 0 0 0 5px rgba(212,164,56,.35)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;background-size:64px 64px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L38 18L52 12L46 26L60 32L46 38L52 52L38 46L32 60L26 46L12 52L18 38L4 32L18 26L12 12L26 18Z' fill='none' stroke='%23e5bc5b' stroke-width='1.3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%23e5bc5b' stroke-width='1'/%3E%3C/svg%3E")}
+.hero-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.hero-txt{max-width:680px}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#f3d27a;background:rgba(243,210,122,.12);border:1px solid rgba(243,210,122,.32);padding:4px 11px;border-radius:999px;margin-bottom:8px}
+.hero-kicker svg{width:13px;height:13px;flex-shrink:0}
+.hero h2{font-family:'Reem Kufi',Amiri,sans-serif;font-size:1.45rem;line-height:1.25;color:#fffdf6;margin:0 0 5px;font-weight:700}
+.hero p{margin:0;color:rgba(251,248,239,.84);font-size:.96rem;line-height:1.45}
+.hero-ar{font-family:Amiri,serif;font-size:1.35rem;color:#f3d27a;text-align:end;line-height:1.35;padding:10px 16px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(243,210,122,.26);backdrop-filter:blur(4px)}
+.hero-ar small{display:block;font-family:'Alegreya Sans',sans-serif;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(251,248,239,.75);margin-top:2px}
+[lang=ar] .hero-ar{text-align:start}
+.tile-strip{height:10px;border-radius:999px;margin:0 0 18px;opacity:.92;background:repeating-linear-gradient(135deg,#006233 0 10px,#fbf8ef 10px 12px,#153052 12px 22px,#fbf8ef 22px 24px,#b8862b 24px 34px,#fbf8ef 34px 36px,#a6201a 36px 46px,#fbf8ef 46px 48px);box-shadow:0 2px 6px rgba(16,36,26,.12)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 6px 20px -12px rgba(16,36,26,.14);position:relative}
+.card.featured{border-color:rgba(184,134,43,.45);box-shadow:0 10px 26px -14px rgba(184,134,43,.28)}
+.card h2{display:inline-flex;align-items:center;gap:7px;font-size:1.14rem;margin-bottom:4px}
+.card h2::before{content:"✦";color:var(--gold);font-size:.88rem;line-height:1}
+.wall{position:relative;border-radius:22px;padding:22px;background:radial-gradient(circle at 20% 15%,#115438 0%,#083523 65%,#052418 100%);border:3px solid #c5922e;box-shadow:0 20px 44px -16px rgba(5,32,20,.55),inset 0 0 0 6px #083523,inset 0 0 0 7.5px rgba(212,164,56,.58)}
+.wall::after{content:"";position:absolute;inset:10px;border-radius:14px;border:1px dashed rgba(243,210,122,.25);pointer-events:none}
+.ft{border-top:0;position:relative;margin-top:10px;padding-top:24px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:.93rem;display:grid;gap:4px;text-align:center}
+.ft-orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin-bottom:8px;font-size:.95rem}
+.ft-orn::before,.ft-orn::after{content:"";height:1px;width:min(140px,24vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ft-pride{font-weight:600;color:var(--ink);font-size:.96rem}
+@media(max-width:640px){.hero{padding:16px 18px}.hero h2{font-size:1.22rem}.hero-ar{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
@@ -110,6 +134,19 @@ input[type=range]{width:100%;accent-color:var(--on)}
   </div>
  </div>
 </header>
+<section class="wrap" aria-label="Algerian Zellidje Heritage">
+ <div class="hero">
+  <div class="hero-in">
+   <div class="hero-txt">
+    <span class="hero-kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5.2L20 9.6l-4.2 4 1 5.6L12 16.5 7.2 19.2l1-5.6-4.2-4 5.6-2.4z"/></svg><span>Crafted in Algeria · Heritage Studio</span></span>
+    <h2>A Thousand Years of Algerian Zellidje, Reimagined</h2>
+    <p>Turn any link, Wi-Fi, or contact into a scannable work of ceramic art inspired by Qal‘at Bani Hammad, Tlemcen, Constantine, and the Casbah of Algiers.</p>
+   </div>
+   <div class="hero-ar" aria-hidden="true">فن الزليج الجزائري الأصيل<small>Qal‘a · Tlemcen · Casbah · Constantine</small></div>
+  </div>
+ </div>
+ <div class="tile-strip" aria-hidden="true"></div>
+</section>
 <main class="wrap grid">
  <aside class="view">
   <div class="wall" id="stage"></div>
@@ -134,8 +171,8 @@ input[type=range]{width:100%;accent-color:var(--on)}
   <section class="card"><div class="top"><h2>What should it open?</h2><span class="hint" id="bytes" style="margin:0"></span></div>
    <div class="row" id="tabs" role="group" aria-label="Content type"></div><div id="fields"></div></section>
 
-  <section class="card">
-   <div class="top"><h2>Traditional Algerian Zellidje Patterns</h2><span class="tag">15 authentic motifs</span></div>
+  <section class="card featured">
+   <div class="top"><h2>Traditional Algerian Zellidje Patterns</h2><span class="tag">21 authentic motifs</span></div>
    <p class="hint">Hand-cut geometric star rosettes, woven strapwork, and historical palace tilework from Qal‘at Bani Hammad, Tlemcen, Constantine, and the Casbah of Algiers.</p>
    <div class="zgrid" id="zpre"></div>
   </section>
@@ -160,7 +197,7 @@ input[type=range]{width:100%;accent-color:var(--on)}
    </div></section>
  </div>
 </main>
-<footer class="wrap ft"><p>© 2026 Boukelia Abdelbasset. All rights reserved.</p><p>Designed and developed by Boukelia Abdelbasset</p><p>QR encoder adapted from Project Nayuki (MIT licence).</p></footer>
+<footer class="wrap ft"><div class="ft-orn" aria-hidden="true">✦ ❖ ✦</div><p class="ft-pride">Crafted with pride in Algeria · Inspired by Algerian Zellidje heritage</p><p>© 2026 Boukelia Abdelbasset. All rights reserved.</p><p>Designed and developed by Boukelia Abdelbasset</p><p>QR encoder adapted from Project Nayuki (MIT licence).</p></footer>
 <div id="toast" role="status"></div>
 <script>
 const QRCore = (() => {
@@ -460,6 +497,17 @@ function tile(s, x, y, h, r = 0, q = 0) {
   if (s == 'ahmed_bey_qasr') return (r + q) % 2 === 0
     ? pts(polyN(x, y, h * 1.04, 8, Math.PI / 8))
     : pts(starN(x, y, h * 1.09, .72, 8, -Math.PI / 2));
+  /* 6 Newly Researched & Vectorized Algerian Monument Zellidje Motifs */
+  if (s == 'mahzouz_dz') return pts(polyN(x, y, h * 1.05, 8, Math.PI / 8));
+  if (s == 'haloui_tlemcen') return (r + q) % 2 === 0
+    ? P([0, -1.10], [.76, -.36], [1.10, 0], [.76, .36], [0, 1.10], [-.76, .36], [-1.10, 0], [-.76, -.36])
+    : pts(starN(x, y, h * 1.08, .70, 8, -Math.PI / 2));
+  if (s == 'mansourah_tlemcen') return (r + q) % 2 === 0
+    ? `M${f(x - h * .96)} ${f(y + h * .96)}L${f(x - h * .96)} ${f(y - .15 * h)}A${f(h * .96)} ${f(h * .96)} 0 0 1 ${f(x + h * .96)} ${f(y - .15 * h)}L${f(x + h * .96)} ${f(y + h * .96)}Z`
+    : pts(starN(x, y, h * 1.10, .68, 8, Math.PI / 8));
+  if (s == 'dar_aziza') return pts(starN(x, y, h * 1.09, .80, 8, -Math.PI / 2));
+  if (s == 'ketchaoua_alger') return circ(x, y - h * .44, h * .50) + circ(x, y + h * .44, h * .50) + circ(x - h * .44, y, h * .50) + circ(x + h * .44, y, h * .50) + pts(polyN(x, y, h * .76, 8, Math.PI / 8));
+  if (s == 'bardo_alger') return pts(starN(x, y, h * 1.10, .74, 12, -Math.PI / 2));
   /* Classic regional tile cuts */
   if (s == 'khatam') return pts(star(x, y, h * 1.08));
   if (s == 'kronfla') return circ(x, y - h / 2, h / 2) + circ(x, y + h / 2, h / 2) + circ(x - h / 2, y, h / 2) + circ(x + h / 2, y, h / 2) + P([-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]);
@@ -505,6 +553,14 @@ function tileInlay(s, x, y, h, r, q) {
     gold += pts(starN(x, y, h * .26, .66, 8, -Math.PI / 2));
   } else if (s == 'qalaa_star' || s == 'bastion23_rais') {
     gold += pts([[x, y - h * .28], [x + h * .28, y], [x, y + h * .28], [x - h * .28, y]]);
+  } else if (s == 'mahzouz_dz') {
+    white += pts([[x, y - h * .66], [x + h * .66, y], [x, y + h * .66], [x - h * .66, y]]);
+    gold += pts(starN(x, y, h * .30, .62, 8, -Math.PI / 2));
+  } else if (s == 'haloui_tlemcen' || s == 'mansourah_tlemcen') {
+    white += pts(polyN(x, y, h * .58, 8, Math.PI / 8));
+    gold += circ(x, y, h * .20);
+  } else if (s == 'dar_aziza' || s == 'ketchaoua_alger' || s == 'bardo_alger') {
+    gold += pts(starN(x, y, h * .30, .64, 8, -Math.PI / 2));
   } else {
     gold += circ(x, y, h * .16);
   }
@@ -528,7 +584,13 @@ const ZMASTER = [
   ['boumediene_mihrab', 'Sidi Boumediene', 'سيدي بومدين · تلمسان', '1339 mosque lapis & amber mosaic', '#12306b', '#0d5446', '#8a4a12', '#d9a22b', '#f8f5ec', 'boumediene_mihrab', 'qasr_azur', 'diagonal', 'qasr', 3, 78, 'مسجد سيدي بومدين · تلمسان'],
   ['mustapha_pacha', 'Dar Mustapha Pacha', 'دار مصطفى باشا · القصبة', 'Casbah Algiers blue & floral faience', '#164587', '#0f5c42', '#9e5c10', '#d9a21b', '#faf8f0', 'mustapha_pacha', 'rosace_solaire', 'checker', 'rosace', 3, 76, 'دار مصطفى باشا · القصبة'],
   ['bastion23_rais', 'Palais des Raïs', 'قصر الرياس · حصن 23', 'Algiers Regency compass & sea tiles', '#103b66', '#10616b', '#8f241e', '#cfa032', '#f7f8f5', 'bastion23_rais', 'qubba_turquoise', 'tapis', 'qasr', 3, 75, 'قصر الرياس · الجزائر'],
-  ['ahmed_bey_qasr', 'Palais Ahmed Bey', 'قصر أحمد باي · قسنطينة', 'Constantine Prussian blue & carmine', '#16355e', '#7a1c24', '#12594a', '#cfa134', '#faf7ef', 'ahmed_bey_qasr', 'qasr_azur', 'diagonal', 'entrelacs', 3, 76, 'قصر أحمد باي · قسنطينة']
+  ['ahmed_bey_qasr', 'Palais Ahmed Bey', 'قصر أحمد باي · قسنطينة', 'Constantine Prussian blue & carmine', '#16355e', '#7a1c24', '#12594a', '#cfa134', '#faf7ef', 'ahmed_bey_qasr', 'qasr_azur', 'diagonal', 'entrelacs', 3, 76, 'قصر أحمد باي · قسنطينة'],
+  ['mahzouz_dz', 'Zellij Al-Mahzouz', 'الزليج المحزوز الجزائري', 'Incised emerald & indigo carved glaze', '#0c4f44', '#162d59', '#0c4f44', '#d4a336', '#f7f6ef', 'mahzouz_dz', 'qasr_azur', 'checker', 'qasr', 3, 80, 'الزليج المحزوز · الجزائر'],
+  ['haloui_tlemcen', 'Sidi El-Haloui', 'جامع سيدي الحلوي · تلمسان', '1353 minaret sebka & turquoise mosaic', '#114d63', '#0e593e', '#8c4f14', '#d4a12c', '#f8f6ee', 'haloui_tlemcen', 'siniya_emeraude', 'sebkaw', 'siniya', 3, 78, 'سيدي الحلوي · تلمسان'],
+  ['mansourah_tlemcen', 'Mansourah Minaret', 'مئذنة المنصورة · تلمسان', 'Terracotta arch & emerald zellij', '#782b18', '#0d5940', '#782b18', '#d49d2a', '#faf4e6', 'mansourah_tlemcen', 'qalaa', 'diagonal', 'arches', 3, 74, 'المنصورة · تلمسان'],
+  ['dar_aziza', 'Dar Aziza Palace', 'دار عزيزة · القصبة', '16th c. Djenina sapphire & ruby dome', '#183675', '#871c2b', '#0f5c46', '#d6a42e', '#faf8f2', 'dar_aziza', 'rosace_solaire', 'radial', 'rosace', 3, 78, 'دار عزيزة · قصبة الجزائر'],
+  ['ketchaoua_alger', 'Ketchaoua Mosque', 'جامع كتشاوة · الجزائر', 'Casbah twin-minaret quatrefoil blue', '#142d61', '#1b4f5c', '#142d61', '#cfa032', '#f7f8f5', 'ketchaoua_alger', 'qasr_azur', 'tapis', 'qasr', 3, 76, 'جامع كتشاوة · الجزائر'],
+  ['bardo_alger', 'Palais du Bardo', 'قصر الباردو · الجزائر', 'Algiers garden indigo & saffron blooms', '#1a2f66', '#0e5c3e', '#94321e', '#d99e26', '#faf6ec', 'bardo_alger', 'rosace_solaire', 'sebkaw', 'lale', 3, 78, 'قصر الباردو · الجزائر']
 ].map(([id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap]) => ({ id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap, master: true }));
 
 const PR = [
@@ -567,6 +629,12 @@ const OPT = {
     ['mustapha_pacha', 'Dar Mustapha Pacha · Casbah'],
     ['bastion23_rais', 'Palais des Raïs · Bastion 23'],
     ['ahmed_bey_qasr', 'Ahmed Bey octagon · Constantine'],
+    ['mahzouz_dz', 'Incised octagon · Al-Mahzouz'],
+    ['haloui_tlemcen', 'Minaret sebka · Sidi El-Haloui'],
+    ['mansourah_tlemcen', 'Minaret arch · Mansourah'],
+    ['dar_aziza', 'Djenina dome · Dar Aziza'],
+    ['ketchaoua_alger', 'Casbah quatrefoil · Ketchaoua'],
+    ['bardo_alger', 'Floral medallion · Palais du Bardo'],
     ['khatam', 'Khatam star · Tlemcen'],
     ['kronfla', 'Kronfla clove · Constantine'],
     ['sebka', 'Sebka lozenge · Mansourah'],
@@ -671,6 +739,20 @@ function masterThumb(P) {
     body += `<path d="${pts(starN(28, 28, 24, .52, 8))}" fill="${P.p}"/><path d="${pts(starN(28, 28, 17, .58, 8, Math.PI / 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.3"/><path d="${pts(starN(28, 28, 9, .62, 8))}" fill="${P.fn}"/><circle cx="28" cy="28" r="3" fill="${P.gd}"/>`;
   } else if (P.id === 'ahmed_bey_qasr') {
     body += `<rect width="56" height="56" fill="${P.p}"/><path d="${pts(polyN(28, 28, 22, 8, Math.PI / 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.8"/><path d="${pts(starN(28, 28, 14, .68, 8))}" fill="${P.fn}" stroke="${P.bg}" stroke-width="1.1"/><path d="${pts(starN(28, 28, 7, .64, 8))}" fill="${P.gd}"/>`;
+  } else if (P.id === 'mahzouz_dz') {
+    body += `<rect width="56" height="56" fill="${P.s}"/><path d="${pts(polyN(28, 28, 23, 8, Math.PI / 8))}" fill="${P.p}" stroke="${P.bg}" stroke-width="1.5"/><path d="M28 9L47 28L28 47L9 28Z" fill="none" stroke="${P.bg}" stroke-width="1.4"/><path d="${pts(starN(28, 28, 11, .62, 8))}" fill="${P.gd}"/><circle cx="28" cy="28" r="3" fill="${P.s}"/>`;
+  } else if (P.id === 'haloui_tlemcen') {
+    body += `<path d="${tile('haloui_tlemcen', 28, 28, 24, 0, 0)}" fill="${P.p}"/><path d="${pts(starN(28, 28, 15, .66, 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.2"/><circle cx="28" cy="28" r="4.5" fill="${P.gd}"/>`;
+    for (const [cx, cy] of [[6, 6], [50, 6], [6, 50], [50, 50]]) body += `<path d="${pts(starN(cx, cy, 8, .66, 8))}" fill="${P.fn}"/>`;
+  } else if (P.id === 'mansourah_tlemcen') {
+    body += `<path d="${tile('mansourah_tlemcen', 28, 30, 22, 0, 0)}" fill="${P.p}"/><path d="${pts(starN(28, 28, 13, .65, 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.2"/><circle cx="28" cy="28" r="4" fill="${P.gd}"/>`;
+    for (const [cx, cy] of [[8, 8], [48, 8]]) body += `<path d="${pts(starN(cx, cy, 6.5, .64, 8))}" fill="${P.s}"/>`;
+  } else if (P.id === 'dar_aziza') {
+    body += `<rect width="56" height="56" fill="${P.p}"/><path d="${pts(starN(28, 28, 24, .76, 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.4"/><path d="${pts(starN(28, 28, 15, .68, 8, Math.PI / 8))}" fill="${P.fn}" stroke="${P.bg}" stroke-width="1.1"/><path d="${pts(starN(28, 28, 7.5, .62, 8))}" fill="${P.gd}"/>`;
+  } else if (P.id === 'ketchaoua_alger') {
+    body += `<path d="${tile('ketchaoua_alger', 28, 28, 23, 0, 0)}" fill="${P.p}"/><path d="${pts(polyN(28, 28, 15, 8, Math.PI / 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.4"/><path d="${pts(starN(28, 28, 9, .62, 8))}" fill="${P.gd}"/>`;
+  } else if (P.id === 'bardo_alger') {
+    body += `<path d="${pts(starN(28, 28, 24, .72, 12))}" fill="${P.p}"/><path d="${pts(starN(28, 28, 16, .68, 12, Math.PI / 12))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.2"/><circle cx="28" cy="28" r="6" fill="${P.fn}" stroke="${P.bg}" stroke-width="1"/><circle cx="28" cy="28" r="2.8" fill="${P.gd}"/>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" aria-hidden="true">${body}</svg>`;
 }
@@ -724,7 +806,7 @@ Download SVG|Télécharger SVG|تنزيل SVG
 Copy SVG code|Copier le code SVG|نسخ كود SVG
 What should it open?|Que doit-il ouvrir ?|ماذا يفتح الرمز؟
 Traditional Algerian Zellidje Patterns|Motifs traditionnels du zellige algérien|نقوش الزليج الجزائري الأصيل
-15 authentic motifs|15 motifs authentiques|15 نقشاً أصيلاً
+21 authentic motifs|21 motifs authentiques|21 نقشاً أصيلاً
 Hand-cut geometric star rosettes, woven strapwork, and historical palace tilework from Qal‘at Bani Hammad, Tlemcen, Constantine, and the Casbah of Algiers.|Rosaces étoilées taillées à la main, entrelacs et faïences historiques de la Qal‘a des Beni Hammad, Tlemcen, Constantine et la Casbah d’Alger.|وريدات نجمية مقطوعة يدوياً، توريق متشابك، وزليج قصور قلعة بني حماد وتلمسان وقسنطينة وقصبة الجزائر.
 Tilework from across Algeria|Zellige de toute l’Algérie|زخارف من كل أنحاء الجزائر
 Each style borrows its colours and geometry from one region’s craft.|Chaque style emprunte ses couleurs et sa géométrie à l’artisanat d’une région.|يستمد كل نمط ألوانه وهندسته من حِرف منطقة معينة.
@@ -827,6 +909,24 @@ Sidi Boumediene · Tlemcen|Sidi Boumediene · Tlemcen|زليج سيدي بومد
 Dar Mustapha Pacha · Casbah|Dar Mustapha Pacha · Casbah|خزف دار مصطفى باشا · القصبة
 Palais des Raïs · Bastion 23|Palais des Raïs · Bastion 23|نجمة قصر الرياس · حصن 23
 Ahmed Bey octagon · Constantine|Octogone Ahmed Bey · Constantine|مثمن قصر أحمد باي · قسنطينة
+Zellij Al-Mahzouz|Zellige Al-Mahzouz|الزليج المحزوز الجزائري
+Sidi El-Haloui|Sidi El-Haloui · Tlemcen|جامع سيدي الحلوي · تلمسان
+Mansourah Minaret|Minaret de la Mansourah|مئذنة المنصورة · تلمسان
+Dar Aziza Palace|Palais Dar Aziza · Casbah|دار عزيزة · القصبة
+Ketchaoua Mosque|Mosquée Ketchaoua · Alger|جامع كتشاوة · الجزائر
+Palais du Bardo|Palais du Bardo · Alger|قصر الباردو · الجزائر
+Incised emerald & indigo carved glaze|Émail gravé émeraude et indigo|زليج محزوز بالزمردي والنيلي
+1353 minaret sebka & turquoise mosaic|Sebka et turquoise du minaret (1353)|سبكة وفيروزي مئذنة سيدي الحلوي (1353م)
+Terracotta arch & emerald zellij|Arc terre cuite et zellige émeraude|قوس فخاري وزليج المنصورة الزمردي
+16th c. Djenina sapphire & ruby dome|Coupole saphir et rubis de la Djenina (XVIᵉ s.)|قبة الجنينة بالياقوتي والأزرق (القرن 16)
+Casbah twin-minaret quatrefoil blue|Quatrefeuille bleu de la Casbah|زخرف كتشاوة الرباعي الأزرق
+Algiers garden indigo & saffron blooms|Indigo et fleurs safran du Bardo|وريدات قصر الباردو بالنيلي والزعفراني
+Incised octagon · Al-Mahzouz|Octogone gravé · Al-Mahzouz|مثمن محزوز · الزليج المحزوز
+Minaret sebka · Sidi El-Haloui|Sebka du minaret · Sidi El-Haloui|سبكة المئذنة · سيدي الحلوي
+Minaret arch · Mansourah|Arc du minaret · Mansourah|قوس المئذنة · المنصورة
+Djenina dome · Dar Aziza|Coupole Djenina · Dar Aziza|قبة الجنينة · دار عزيزة
+Casbah quatrefoil · Ketchaoua|Quatrefeuille · Ketchaoua|زخرف رباعي · كتشاوة
+Floral medallion · Palais du Bardo|Médaillon floral · Palais du Bardo|وردة قصر الباردو · الجزائر
 16-point Siniya|Siniya 16 branches|صينية 16 شعاعاً
 Woven Entrelacs|Entrelacs tissés|توريق متشابك
 Royal Qasr|Qasr royal|القصر الملكي
@@ -906,7 +1006,11 @@ Roman mosaics|Mosaïques romaines|فسيفساء رومانية
 Red oasis of Timimoun|Oasis rouge de Timimoun|الواحة الحمراء تيميمون
 Protective charm|Talisman protecteur|تميمة الحماية
 Ottoman-era faience|Faïence de l’époque ottomane|خزف العهد العثماني
-Silver fibula|Fibule en argent|فيبولا فضية`.split('\n').forEach(l => { const a = l.split('|'); if (a[0]) D[a[0]] = [a[1], a[2]]; });
+Silver fibula|Fibule en argent|فيبولا فضية
+Crafted in Algeria · Heritage Studio|Créé en Algérie · Atelier du Patrimoine|صُنع في الجزائر · ورشة التراث
+A Thousand Years of Algerian Zellidje, Reimagined|Mille ans de zellige algérien, réinventés|ألف عام من الزليج الجزائري، برؤية عصرية
+Turn any link, Wi-Fi, or contact into a scannable work of ceramic art inspired by Qal‘at Bani Hammad, Tlemcen, Constantine, and the Casbah of Algiers.|Transformez un lien, un Wi-Fi ou un contact en œuvre céramique scannable inspirée de la Qal‘a, Tlemcen, Constantine et la Casbah d’Alger.|حوّل أي رابط أو شبكة Wi-Fi أو جهة اتصال إلى لوحة زليج قابلة للمسح، مستوحاة من قلعة بني حماد وتلمسان وقسنطينة وقصبة الجزائر.
+Crafted with pride in Algeria · Inspired by Algerian Zellidje heritage|Conçu avec fierté en Algérie · Inspiré par le patrimoine du zellige algérien|صُنع بفخر في الجزائر · مستوحى من تراث الزليج الجزائري الأصيل`.split('\n').forEach(l => { const a = l.split('|'); if (a[0]) D[a[0]] = [a[1], a[2]]; });
 const T = s => LI && D[s] ? D[s][LI - 1] : s, orig = new WeakMap();
 function tr(root = document.body) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -1314,6 +1418,10 @@ function init() {
   $('csvg').onclick = () => { if (!state.svg) return; copyText(state.svg).then(() => toast('SVG code copied')).catch(() => toast('Copy blocked — use Download SVG')); };
   $('lang').onclick = e => { const b = e.target.closest('.pbtn'); if (b) setLang(b.dataset.v); };
   $('thm').onclick = e => { const b = e.target.closest('.pbtn'); if (b) setTheme(b.dataset.v, 1); };
+
+
+
+
 
   let st, sl;
   try { st = localStorage.getItem('zq-theme'); sl = localStorage.getItem('zq-lang'); } catch (e) {}
