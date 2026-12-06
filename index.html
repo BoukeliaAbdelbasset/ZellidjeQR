@@ -577,6 +577,18 @@ function tile(s, x, y, h, r = 0, q = 0) {
     const R = (a, b, c, d) => P([a, c], [b, c], [b, d], [a, d]);
     return R(-.62, .62, 0, .95) + R(-.12, .12, -1.05, .05) + R(.24, .44, -.82, .05) + R(-.44, -.24, -.82, .05) + P([.5, 0], [.84, -.58], [1, -.45], [.82, .6], [.5, .6]) + P([-.5, 0], [-.5, .6], [-.82, .6], [-1, -.45], [-.84, -.58]);
   }
+  if (WSPEC[s]) {
+    const [arch, nPts] = WSPEC[s];
+    if (arch === 'ksar') return (r + q) % 2 === 0 ? `M${f(x - h * .95)} ${f(y + h * .95)}L${f(x - h * .95)} ${f(y - .15 * h)}A${f(h * .95)} ${f(h * .95)} 0 0 1 ${f(x + h * .95)} ${f(y - .15 * h)}L${f(x + h * .95)} ${f(y + h * .95)}Z` : pts(starN(x, y, h * 1.09, .70, nPts, -Math.PI / 2));
+    if (arch === 'carpet') return (r + q) % 2 === 0 ? P([0, -1.10], [.82, -.34], [1.10, 0], [.82, .34], [0, 1.10], [-.82, .34], [-1.10, 0], [-.82, -.34]) : pts(starN(x, y, h * 1.08, .66, nPts, Math.PI / nPts));
+    if (arch === 'tuareg') return (r + q) % 2 === 0 ? P([-.38, -1.04], [.38, -1.04], [.38, -.38], [1.04, -.38], [1.04, .38], [.38, .38], [.38, 1.04], [-.38, 1.04], [-.38, .38], [-1.04, .38], [-1.04, -.38], [-.38, -.38]) : P([0, -1.08], [1.08, 0], [0, 1.08], [-1.08, 0]);
+    if (arch === 'kabyle') return (r + q) % 2 === 0 ? P([0, -.92], [.92, .72], [-.92, .72]) + circ(x, y - .88 * h, .22 * h) + circ(x + .88 * h, y + .68 * h, .22 * h) + circ(x - .88 * h, y + .68 * h, .22 * h) : pts(starN(x, y, h * 1.08, .68, nPts, -Math.PI / 2));
+    if (arch === 'roman') return (r + q) % 2 === 0 ? P([-.94, -.94], [.94, -.94], [.94, .94], [-.94, .94]) : pts(polyN(x, y, h * 1.04, 8, Math.PI / 8));
+    if (arch === 'dome') return pts(starN(x, y, h * 1.09, .80, nPts, -Math.PI / 2));
+    if (arch === 'arch') return `M${f(x - h)} ${f(y + h)}L${f(x - h)} ${f(y - .12 * h)}A${f(h)} ${f(h)} 0 0 1 ${f(x + h)} ${f(y - .12 * h)}L${f(x + h)} ${f(y + h)}Z`;
+    if (arch === 'floral') return circ(x, y - h * .44, h * .50) + circ(x, y + h * .44, h * .50) + circ(x - h * .44, y, h * .50) + circ(x + h * .44, y, h * .50) + pts(polyN(x, y, h * .76, 8, Math.PI / 8));
+    return pts(starN(x, y, h * 1.11, arch === 'zellij16' ? .62 : .72, nPts, -Math.PI / 2));
+  }
   return P([-.4, -1], [.4, -1], [1, -.4], [1, .4], [.4, 1], [-.4, 1], [-1, .4], [-1, -.4]);
 }
 
@@ -658,83 +670,89 @@ const ZMASTER = [
   ['bejaia_hammadid', 'Béjaïa Hammadid', 'بجاية الحمادية · القرن 11', 'Early Hammadid cross & diamond tiles', '#4a1d30', '#0c5746', '#4a1d30', '#c98e24', '#f8f4ea', 'bejaia_hammadid', 'entrelacs_rouge', 'checker', 'entrelacs', 3, 74, 'بجاية الحمادية · Béjaïa']
 ].map(([id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap]) => ({ id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap, master: true }));
 
-/* Complete Official 69 Wilayas of Algeria (01–69, Law 26-06 / 2026) — each with representative Zellidje motif & high-contrast palette */
+/* Complete Official 69 Wilayas of Algeria (01–69, Law 26-06 / 2026)
+   Each wilaya has a 100% UNIQUE culturally representative motif spec [arch, pts, inner, spandrel, weave] + EN/FR/AR names & heritage */
 const W69_RAW = [
-  ['00','dzayer','Dzayer','الجزائر','National heritage colours','north','#006233','#a61c2e','#a61c2e','#c9962f','#fbf9f3','khatam','khatam','flag','stars'],
-  ['01','w01','Adrar','أدرار','Red ksour & foggara oases','sahara','#7d241c','#145940','#7d241c','#d49b28','#faf3e6','entrelacs_rouge','entrelacs_rouge','tapis','entrelacs'],
-  ['02','w02','Chlef','الشلف','Chelif valley & Ténès coast','north','#154575','#0f5c46','#154575','#cfa032','#f8f9f5','bastion23_rais','qasr_azur','diagonal','qasr'],
-  ['03','w03','Laghouat','الأغواط','Amour mountains & palm gardens','sahara','#6e2b1a','#1a4b66','#6e2b1a','#d49e26','#faf5ea','mzab','sebka','tapis','sebka'],
-  ['04','w04','Oum El Bouaghi','أم البواقي','High plains & Chaoui heritage','high','#7d1c24','#1e242b','#7d1c24','#c9962f','#faf6ee','mzab','casbah','zigzag','zigzag'],
-  ['05','w05','Batna','باتنة','Timgad mosaics & Aurès peaks','high','#262320','#8f2e1e','#8f2e1e','#c9962f','#f7f1e3','tessera','casbah','checker','guilloche'],
-  ['06','w06','Béjaïa','بجاية','Hammadid capital & Yemma Gouraya','kabyle','#4a1d30','#0c5746','#4a1d30','#c98e24','#f8f4ea','bejaia_hammadid','entrelacs_rouge','checker','entrelacs'],
-  ['07','w07','Biskra','بسكرة','Queen of the Ziban & Tolga palms','sahara','#6b3416','#125c3c','#8a4618','#d9a22b','#fbf5e6','shems','shems','radial','stars'],
-  ['08','w08','Béchar','بشار','Saoura dunes & Taghit ksar','sahara','#7a2d1a','#1b3b66','#7a2d1a','#d49a26','#faf3e6','entrelacs_rouge','sebka','tapis','sebka'],
-  ['09','w09','Blida','البليدة','City of Roses & Chréa cedars','north','#115438','#8c1f32','#115438','#d4a12c','#faf8f2','lale','casbah','diagonal','lale'],
-  ['10','w10','Bouira','البويرة','Tikjda peaks & Kabyle weave','kabyle','#165438','#9e2920','#1a3d6e','#d49e24','#faf7f0','kabyle','sebka','zigzag','zigzag'],
-  ['11','w11','Tamanrasset','تمنراست','Hoggar mountains & Tuareg indigo','sahara','#18255c','#2d4785','#8a5c14','#d9a21b','#f8f9f5','sebka','sebka','checker','zigzag'],
-  ['12','w12','Tébessa','تبسة','Theveste arch & eastern plateaus','high','#5c2b18','#1c3b5e','#5c2b18','#c9962f','#f8f3e8','tessera','qalaa','diagonal','guilloche'],
-  ['13','w13','Tlemcen','تلمسان','Pearl of the Maghreb & Mechouar','north','#0b4d3e','#133a75','#875114','#d49b24','#faf7ee','tachfinia_tlemcen','siniya_emeraude','radial','siniya'],
-  ['14','w14','Tiaret','تيارت','Rostamid Tahert & Tagdempt','high','#5e2718','#144d44','#5e2718','#cfa032','#f9f4ea','qalaa_star','qalaa','diagonal','arches'],
-  ['15','w15','Tizi Ouzou','تيزي وزو','Djurdjura & Beni Yenni silver','kabyle','#174f48','#a62e20','#1b3b70','#d9a21b','#fbf8f1','tabzimt','sebka','sebkaw','zigzag'],
-  ['16','w16','Algiers','الجزائر العاصمة','The White Casbah & Dar Aziza','north','#164587','#0f5c42','#9e5c10','#d9a21b','#faf8f0','mustapha_pacha','rosace_solaire','checker','rosace'],
-  ['17','w17','Djelfa','الجلفة','Ouled Naïl steppes & rock art','high','#73261d','#1c3e59','#73261d','#d49b28','#faf5eb','mzab','sebka','tapis','sebka'],
-  ['18','w18','Jijel','جيجل','Corniche cliffs & emerald coves','north','#0d5246','#154270','#0d5246','#cfa032','#f6faf8','siniya_emeraude','siniya_emeraude','radial','siniya'],
-  ['19','w19','Sétif','سطيف','Djemila mosaics & Ain El Fouara','high','#213454','#7a2e1d','#213454','#cfa032','#f8f4eb','tessera','casbah','checker','guilloche'],
-  ['20','w20','Saïda','سعيدة','Thermal springs & highland forests','high','#184f3c','#6e301a','#184f3c','#c9962f','#f8f6ee','khatam','khatam','diagonal','stars'],
-  ['21','w21','Skikda','سكيكدة','Rusicade bay & Mediterranean blue','north','#143c73','#0f5c54','#143c73','#d4a12c','#f7f9fb','bastion23_rais','qasr_azur','sebkaw','qasr'],
-  ['22','w22','Sidi Bel Abbès','سيدي بلعباس','Mekerra plains & western craft','north','#194a3d','#7a2626','#194a3d','#cfa032','#faf7f0','khatam','khatam','diagonal','sebka'],
-  ['23','w23','Annaba','عنابة','Hippo Regius & Seybouse coast','north','#163b73','#0d5946','#8f2b22','#d4a12c','#f7f9fb','qasr_azur','qasr_azur','sebkaw','qasr'],
-  ['24','w24','Guelma','قالمة','Hammam Debagh & Numidian stone','high','#5c2c1b','#164f42','#5c2c1b','#cfa032','#f9f4eb','tessera','qalaa','diagonal','guilloche'],
-  ['25','w25','Constantine','قسنطينة','City of Bridges & Ahmed Bey Palace','high','#16355e','#7a1c24','#12594a','#cfa134','#faf7ef','ahmed_bey_qasr','qasr_azur','diagonal','entrelacs'],
-  ['26','w26','Médéa','المدية','Titteri Beylik & Atlas orchards','north','#144d38','#6e291c','#144d38','#d4a02c','#faf7ee','mahzouz_dz','khatam','checker','stars'],
-  ['27','w27','Mostaganem','مستغانم','Tidjdit medina & Mediterranean gold','north','#153f70','#115c59','#8c3a1b','#d6a228','#f8f9f5','bey_oran','qasr_azur','diagonal','qasr'],
-  ['28','w28','M’Sila','المسيلة','Qal‘at Bani Hammad (1007 CE)','high','#5e2314','#0e523a','#5e2314','#c98e27','#f7f1e3','qalaa_star','entrelacs_rouge','checker','entrelacs'],
-  ['29','w29','Mascara','معسكر','Emir Abdelkader heritage & hills','north','#0f4f38','#183869','#852424','#cfa032','#faf7ee','mechouar_zianid','khatam','sebkaw','stars'],
-  ['30','w30','Ouargla','ورقلة','Historic ksar & golden palm sea','sahara','#703318','#14543d','#703318','#d9a024','#fbf5e8','qubba_turquoise','qubba_turquoise','radial','qasr'],
-  ['31','w31','Oran','وهران','El Bahia & Palais du Bey','north','#123663','#105d66','#8f321e','#d4a12c','#f7f8f4','bey_oran','qasr_azur','diagonal','qasr'],
-  ['32','w32','El Bayadh','البيض','Ksour of the Amour & high steppe','sahara','#6b2a1c','#1b465c','#6b2a1c','#cfa032','#faf5eb','mzab','sebka','tapis','sebka'],
-  ['33','w33','Illizi','إليزي','Tassili canyons & Tuareg silver','sahara','#1c2c5e','#6e3418','#1c2c5e','#d4a12c','#f9f6ee','sebka','sebka','zigzag','zigzag'],
-  ['34','w34','Bordj Bou Arreridj','برج بوعريريج','Bibans gateway & Medjana fort','high','#1a3a5e','#6e291a','#1a3a5e','#cfa032','#f8f5ee','qalaa','qalaa','diagonal','arches'],
-  ['35','w35','Boumerdès','بومرداس','Dellys casbah & azure coves','north','#154275','#0d5c4c','#154275','#d4a22c','#f7fafb','ketchaoua_alger','qasr_azur','tapis','qasr'],
-  ['36','w36','El Tarf','الطارف','El Kala lakes & coral coast','north','#0e5440','#18406e','#8c2920','#cfa032','#f6faf7','tlemcen_vert','siniya_emeraude','radial','siniya'],
-  ['37','w37','Tindouf','تندوف','Saharan ergs & Reguibat heritage','sahara','#6e2618','#1e3659','#6e2618','#d49e26','#faf4e8','shems','shems','radial','khamsa'],
-  ['38','w38','Tissemsilt','تيسمسيلت','Theniet El Had cedar forest','high','#0f4d36','#5e321a','#0f4d36','#cfa032','#f7f8f2','tlemcen_vert','khatam','diagonal','stars'],
-  ['39','w39','El Oued','الوادي','City of a Thousand Domes (Souf)','sahara','#1a365c','#136175','#8f521b','#d9a036','#f8f4ea','qubba_turquoise','qubba_turquoise','radial','qasr'],
-  ['40','w40','Khenchela','خنشلة','Aurès highlands & Baghaï citadel','high','#821c22','#212224','#821c22','#c9962f','#faf6ee','mzab','casbah','zigzag','zigzag'],
-  ['41','w41','Souk Ahras','سوق أهراس','Thagaste heritage & Madaure','high','#592a1a','#18455e','#592a1a','#cfa032','#f8f4eb','tessera','casbah','checker','guilloche'],
-  ['42','w42','Tipaza','تيبازة','Royal Mausoleum & Roman sea ruins','north','#153d6e','#82331f','#0f5946','#d4a12c','#f8f6ef','tessera','qasr_azur','checker','guilloche'],
-  ['43','w43','Mila','ميلة','Oldest mosque of Algeria (Sidi Ghanem)','high','#0e523a','#1a3b66','#0e523a','#d4a02c','#f8f7f0','mahzouz_dz','siniya_emeraude','checker','siniya'],
-  ['44','w44','Aïn Defla','عين الدفلى','Miliana brasswork & Zaccar hills','north','#18473c','#78321c','#18473c','#d4a028','#faf6ee','khatam','khatam','diagonal','stars'],
-  ['45','w45','Naâma','النعامة','Aïn Séfra golden dunes & ksour','sahara','#782c18','#1b445e','#782c18','#d9a028','#fbf4e6','entrelacs_rouge','sebka','tapis','entrelacs'],
-  ['46','w46','Aïn Témouchent','عين تموشنت','Siga Numidian kingdom & Béni Saf','north','#163e70','#0f5b52','#85311c','#d4a12c','#f7f9fb','bey_oran','qasr_azur','sebkaw','qasr'],
-  ['47','w47','Ghardaïa','غرداية','M’zab Pentapolis & carpets','sahara','#703819','#1d596e','#8f4420','#c9962f','#fbf6ea','mzab','sebka','tapis','sebka'],
-  ['48','w48','Relizane','غليزان','Mina valley & Kalaa Beni Rached','north','#5c2618','#12523d','#5c2618','#cfa032','#f9f5eb','qalaa_star','qalaa','diagonal','arches'],
-  ['49','w49','Timimoun','تيميمون','Red Oasis of Gourara & Ahellil','sahara','#822c18','#1b522e','#8a4c14','#d9a21b','#fbf3e4','shems','shems','radial','khamsa'],
-  ['50','w50','Bordj Badji Mokhtar','برج باجي مختار','Tanezrouft desert & Tuareg stars','sahara','#1b285c','#6e3018','#1b285c','#d6a024','#faf6ee','sebka','sebka','radial','zigzag'],
-  ['51','w51','Ouled Djellal','أولاد جلال','Ziban steppe & noble hospitality','sahara','#6e3218','#145242','#6e3218','#d49e26','#fbf5e8','khatam','sebka','tapis','sebka'],
-  ['52','w52','Béni Abbès','بني عباس','Pearl of the Saoura & palm oasis','sahara','#7a2c1c','#0f5742','#7a2c1c','#d6a028','#faf4e8','entrelacs_rouge','shems','radial','entrelacs'],
-  ['53','w53','In Salah','عين صالح','Tidikelt foggaras & golden sands','sahara','#732e16','#1b465c','#732e16','#d9a226','#fbf5e8','najma_miel','najma_miel','tapis','siniya'],
-  ['54','w54','In Guezzam','عين قزام','Far South Tassili & indigo trails','sahara','#19285e','#344782','#8a5216','#d9a21b','#f8f9f5','sebka','sebka','checker','zigzag'],
-  ['55','w55','Touggourt','تقرت','Oued Righ & Ben Djellab sultanate','sahara','#184263','#0f5c46','#85441a','#d4a02c','#f9f6ec','qubba_turquoise','qubba_turquoise','radial','qasr'],
-  ['56','w56','Djanet','جانت','Tassili n’Ajjer & Sebeïba festival','sahara','#182a63','#7a2b1a','#182a63','#d9a21b','#f8f6ee','sebka','shems','radial','zigzag'],
-  ['57','w57','El M’Ghair','المغير','Chott Melrhir & palm groves','sahara','#145240','#6e3418','#145240','#d49f28','#f9f6ec','siniya_emeraude','khatam','tapis','stars'],
-  ['58','w58','El Meniaa','المنيعة','El Goléa oasis & ancient ksar','sahara','#732a1a','#145448','#732a1a','#d6a028','#faf4e8','qalaa_star','qalaa','radial','arches'],
-  ['59','w59','Aflou','أفلو','Djebel Amour highlands & carpets','new','#6e241e','#1c3b5e','#6e241e','#d49e26','#faf5eb','mzab','sebka','tapis','zigzag'],
-  ['60','w60','Barika','بريكة','Tobna heritage & Hodna-Aurès gate','new','#5e2716','#12523d','#5e2716','#cfa032','#f8f4ea','qalaa_star','qalaa','diagonal','arches'],
-  ['61','w61','El Kantara','القنطرة','Roman bridge & Gate of the Sahara','new','#7a2d1a','#145446','#7a2d1a','#d6a028','#faf4e6','mansourah_tlemcen','qalaa','diagonal','arches'],
-  ['62','w62','Bir El Ater','بئر العاتر','Aterian prehistory & eastern steppe','new','#54291b','#1d3a59','#54291b','#cfa032','#f8f4eb','tessera','casbah','checker','guilloche'],
-  ['63','w63','El Aricha','العريشة','Tlemcen steppe & western horizons','new','#0e4f3e','#6e301a','#0e4f3e','#d49e28','#f9f6ee','haloui_tlemcen','siniya_emeraude','sebkaw','siniya'],
-  ['64','w64','Ksar Chellala','قصر الشلالة','High steppe ksar & Taguin heritage','new','#662a18','#19465c','#662a18','#cfa032','#faf5eb','qalaa','qalaa','tapis','arches'],
-  ['65','w65','Aïn Ouessara','عين وسارة','Heart of the Algerian Hauts Plateaux','new','#1a3c5e','#702e1a','#1a3c5e','#d49e28','#f8f6ee','khatam','khatam','diagonal','sebka'],
-  ['66','w66','Messaad','مسعد','Castellum Dimmidi & naili weaving','new','#782420','#1c3d57','#782420','#d49c26','#faf4ea','mzab','sebka','zigzag','zigzag'],
-  ['67','w67','Ksar El Boukhari','قصر البخاري','Historic Titteri fortress & archway','new','#17473c','#6e261c','#17473c','#cfa032','#f9f6ee','mahzouz_dz','qalaa','checker','arches'],
-  ['68','w68','Bou Saâda','بوسعادة','City of Happiness & Nasreddine Dinet','new','#782e18','#115442','#782e18','#d9a224','#fbf5e8','entrelacs_poly','rosace_solaire','radial','entrelacs'],
-  ['69','w69','El Abiodh Sidi Cheikh','الأبيض سيدي الشيخ','Historic Zawiya & Saharan Atlas','new','#163b5e','#752e18','#163b5e','#d6a028','#faf5ea','qubba_turquoise','shems','radial','stars']
+  ['00','dzayer','Algeria','Algérie','الجزائر',['National heritage colours','Couleurs nationales','الألوان الوطنية'],'north','#006233','#a61c2e','#a61c2e','#c9962f','#fbf9f3',['palace8',8,'star','star',2],'khatam','flag','stars'],
+  ['01','w01','Adrar','Adrar','أدرار',['Touat foggara & red ksour','Foggaras du Touat et ksour rouges','فقارات توات والقصور الحمراء'],'sahara','#7d241c','#145940','#7d241c','#d49b28','#faf3e6',['ksar',8,'cross','diamond',1],'entrelacs_rouge','tapis','entrelacs'],
+  ['02','w02','Chlef','Chlef','الشلف',['Ténès coast & Chelif ceramic','Littoral de Ténès et vallée du Chélif','ساحل تنس وخزف وادي الشلف'],'north','#154575','#0f5c46','#154575','#cfa032','#f8f9f5',['palace8',8,'diamond','petal',3],'qasr_azur','diagonal','qasr'],
+  ['03','w03','Laghouat','Laghouat','الأغواط',['Djebel Amour carpet weave','Tapis du Djebel Amour et oasis','زربية جبل عمور وواحات الأغواط'],'sahara','#6e2b1a','#1a4b66','#6e2b1a','#d49e26','#faf5ea',['carpet',8,'diamond','chevron',2],'sebka','tapis','sebka'],
+  ['04','w04','Oum El Bouaghi','Oum El Bouaghi','أم البواقي',['Harakta Chaoui diamond weave','Tissage chaoui des Harakta','نسيج الحراكتة الشاوي الأصيل'],'high','#7d1c24','#1e242b','#7d1c24','#c9962f','#faf6ee',['carpet',8,'chevron','diamond',1],'casbah','zigzag','zigzag'],
+  ['05','w05','Batna','Batna','باتنة',['Timgad Roman mosaics & Aurès','Mosaïques de Timgad et Aurès','فسيفساء تيمقاد وجبال الأوراس'],'high','#262320','#8f2e1e','#8f2e1e','#c9962f','#f7f1e3',['roman',8,'oct','frame',3],'casbah','checker','guilloche'],
+  ['06','w06','Bejaia','Béjaïa','بجاية',['Hammadid citadel & Kabyle pottery','Citadelle hammadide et poterie','بجاية الحمادية وفخار يما قورايا'],'kabyle','#4a1d30','#0c5746','#4a1d30','#c98e24','#f8f4ea',['kabyle',8,'cross','diamond',2],'entrelacs_rouge','checker','entrelacs'],
+  ['07','w07','Biskra','Biskra','بسكرة',['Queen of Ziban & Tolga palms','Reine des Ziban et palmeraies','عروس الزيبان ونخيل طولقة'],'sahara','#6b3416','#125c3c','#8a4618','#d9a22b','#fbf5e6',['ksar',12,'rosette','petal',4],'shems','radial','stars'],
+  ['08','w08','Bechar','Béchar','بشار',['Taghit ksar & Saoura dunes','Ksar de Taghit et dunes de la Saoura','قصر تاغيت وكثبان الساورة'],'sahara','#7a2d1a','#1b3b66','#7a2d1a','#d49a26','#faf3e6',['ksar',8,'arch','star',2],'sebka','tapis','sebka'],
+  ['09','w09','Blida','Blida','البليدة',['City of Roses & Chréa cedars','Ville des Roses et cèdres de Chréa','مدينة الورود وأرز الشريعة'],'north','#115438','#8c1f32','#115438','#d4a12c','#faf8f2',['floral',12,'rosette','petal',5],'casbah','diagonal','lale'],
+  ['10','w10','Bouira','Bouira','البويرة',['Djurdjura looms & Tikjda','Métiers du Djurdjura et Tikjda','نسيج جرجرة وقمم تيكجدة'],'kabyle','#165438','#9e2920','#1a3d6e','#d49e24','#faf7f0',['kabyle',8,'chevron','tri',1],'sebka','zigzag','zigzag'],
+  ['11','w11','Tamanrasset','Tamanrasset','تمنراست',['Hoggar peaks & Tuareg cross','Monts du Hoggar et croix touarègue','جبال الأهقار وصليب الطوارق'],'sahara','#18255c','#2d4785','#8a5c14','#d9a21b','#f8f9f5',['tuareg',8,'cross','diamond',2],'sebka','checker','zigzag'],
+  ['12','w12','Tebessa','Tébessa','تبسة',['Theveste arch & Numidian stone','Arc de Théveste et pierre numide','قوس تيفست والتراث النوميدي'],'high','#5c2b18','#1c3b5e','#5c2b18','#c9962f','#f8f3e8',['roman',8,'arch','frame',1],'qalaa','diagonal','guilloche'],
+  ['13','w13','Tlemcen','Tlemcen','تلمسان',['Zianid Mechouar & Tachfinia','El Mechouar zianide et Tachfinia','قصر المشور والمدرسة التاشفينية'],'north','#0b4d3e','#133a75','#875114','#d49b24','#faf7ee',['zellij16',16,'star','star',4],'siniya_emeraude','radial','siniya'],
+  ['14','w14','Tiaret','Tiaret','تيارت',['Rostamid Tahert & royal steeds','Tahert rostémide et haras royal','تاهرت الرستمية وقلعة تاقدمت'],'high','#5e2718','#144d44','#5e2718','#cfa032','#f9f4ea',['arch',8,'arch','star',2],'qalaa','diagonal','arches'],
+  ['15','w15','Tizi Ouzou','Tizi Ouzou','تيزي وزو',['Beni Yenni enamelled tabzimt','Fibules émaillées de Beni Yenni','فضة ومينا بني يني القبائلية'],'kabyle','#174f48','#a62e20','#1b3b70','#d9a21b','#fbf8f1',['kabyle',6,'tri','dot',5],'sebka','sebkaw','zigzag'],
+  ['16','w16','Algiers','Alger','الجزائر العاصمة',['White Casbah & Mustapha Pacha','Casbah blanche et Mustapha Pacha','القصبة البيضاء ودار مصطفى باشا'],'north','#164587','#0f5c42','#9e5c10','#d9a21b','#faf8f0',['palace8',8,'rosette','star',4],'rosace_solaire','checker','rosace'],
+  ['17','w17','Djelfa','Djelfa','الجلفة',['Ouled Naïl weaving & rock art','Tissage Ouled Naïl et gravures','نسيج أولاد نايل والنقوش الصخرية'],'high','#73261d','#1c3e59','#73261d','#d49b28','#faf5eb',['carpet',8,'star','tri',2],'sebka','tapis','sebka'],
+  ['18','w18','Jijel','Jijel','جيجل',['Emerald corniche & sea coves','Corniche émeraude et criques','كورنيش جيجل الزمردي والخلجان'],'north','#0d5246','#154270','#0d5246','#cfa032','#f6faf8',['zellij16',16,'ring','dot',5],'siniya_emeraude','radial','siniya'],
+  ['19','w19','Setif','Sétif','سطيف',['Djemila mosaics & Guergour rug','Mosaïques de Djemila et Guergour','فسيفساء جميلة وزربية قرقور'],'high','#213454','#7a2e1d','#213454','#cfa032','#f8f4eb',['roman',12,'rosette','diamond',2],'casbah','checker','guilloche'],
+  ['20','w20','Saida','Saïda','سعيدة',['Thermal springs & cedar hills','Sources thermales et cèdres','ينابيع سعيدة وغابات الأرز'],'high','#184f3c','#6e301a','#184f3c','#c9962f','#f8f6ee',['floral',8,'petal','diamond',1],'khatam','diagonal','stars'],
+  ['21','w21','Skikda','Skikda','سكيكدة',['Rusicade bay & Moorish arches','Baie de Rusicade et arcs mauresques','خليج روسيكادا والأقواس المغاربية'],'north','#143c73','#0f5c54','#143c73','#d4a12c','#f7f9fb',['palace8',8,'arch','dot',1],'qasr_azur','sebkaw','qasr'],
+  ['22','w22','Sidi Bel Abbes','Sidi Bel Abbès','سيدي بلعباس',['Mekerra leather & Andalusian star','Cuir de la Mekerra et étoile','جلود المكرة والزخرف الأندلسي'],'north','#194a3d','#7a2626','#194a3d','#cfa032','#faf7f0',['floral',8,'star','frame',2],'khatam','diagonal','sebka'],
+  ['23','w23','Annaba','Annaba','عنابة',['Hippo Regius & Seybouse coral','Hippone antique et corail','آثار هيبون ومرجان عنابة'],'north','#163b73','#0d5946','#8f2b22','#d4a12c','#f7f9fb',['palace8',12,'rosette','star',3],'qasr_azur','sebkaw','qasr'],
+  ['24','w24','Guelma','Guelma','قالمة',['Calama theatre & thermal stone','Théâtre de Calama et sources','مسرح قالمة الروماني وحمام دباغ'],'high','#5c2c1b','#164f42','#5c2c1b','#cfa032','#f9f4eb',['roman',8,'diamond','petal',4],'qalaa','diagonal','guilloche'],
+  ['25','w25','Constantine','Constantine','قسنطينة',['Ahmed Bey Palace & copperwork','Palais Ahmed Bey et dinanderie','قصر أحمد باي ونحاس قسنطينة'],'high','#16355e','#7a1c24','#12594a','#cfa134','#faf7ef',['palace8',8,'oct','star',1],'qasr_azur','diagonal','entrelacs'],
+  ['26','w26','Medea','Médéa','المدية',['Titteri Beylik & incised tile','Beylik du Titteri et zellige gravé','بايلك التيطري والزليج المحزوز'],'north','#144d38','#6e291c','#144d38','#d4a02c','#faf7ee',['floral',8,'oct','petal',3],'khatam','checker','stars'],
+  ['27','w27','Mostaganem','Mostaganem','مستغانم',['Tidjdit medina & sea faience','Médina de Tidjdit et faïence','حي تجديت العتيق وخزف البحر'],'north','#153f70','#115c59','#8c3a1b','#d6a228','#f8f9f5',['palace8',8,'ring','petal',5],'qasr_azur','diagonal','qasr'],
+  ['28','w28','M’Sila','M’Sila','المسيلة',['Qal‘at Bani Hammad (1007 CE)','Qal‘a des Beni Hammad (1007)','قلعة بني حماد مهد الزليج'],'high','#5e2314','#0e523a','#5e2314','#c98e27','#f7f1e3',['arch',8,'cross','star',3],'entrelacs_rouge','checker','entrelacs'],
+  ['29','w29','Mascara','Mascara','معسكر',['Emir Abdelkader heritage hills','Patrimoine de l’Émir Abdelkader','تراث الأمير عبد القادر بمعسكر'],'north','#0f4f38','#183869','#852424','#cfa032','#faf7ee',['floral',16,'star','diamond',4],'khatam','sebkaw','stars'],
+  ['30','w30','Ouargla','Ouargla','ورقلة',['Ancient ksar & golden palm sea','Ksar ancien et mer de palmiers','قصر ورقلة العتيق وبحر النخيل'],'sahara','#703318','#14543d','#703318','#d9a024','#fbf5e8',['dome',12,'ring','star',4],'qubba_turquoise','radial','qasr'],
+  ['31','w31','Oran','Oran','وهران',['El Bahia & Palais du Bey','El Bahia et Palais du Bey','وهران الباهية وقصر الباي'],'north','#123663','#105d66','#8f321e','#d4a12c','#f7f8f4',['palace8',10,'star','diamond',2],'qasr_azur','diagonal','qasr'],
+  ['32','w32','El Bayadh','El Bayadh','البيض',['Amour ksour & steppe weaving','Ksour de l’Amour et tapis','قصور جبل عمور وزرابي الهضاب'],'sahara','#6b2a1c','#1b465c','#6b2a1c','#cfa032','#faf5eb',['carpet',8,'cross','diamond',3],'sebka','tapis','sebka'],
+  ['33','w33','Illizi','Illizi','إليزي',['Tassili rock art & indigo veil','Art rupestre du Tassili et indigo','نقوش التاسيلي ونيلة الطوارق'],'sahara','#1c2c5e','#6e3418','#1c2c5e','#d4a12c','#f9f6ee',['tuareg',6,'diamond','tri',1],'sebka','zigzag','zigzag'],
+  ['34','w34','Bordj Bou Arreridj','Bordj Bou Arreridj','برج بوعريريج',['Bibans gates & Medjana fort','Portes des Bibans et Medjana','بوابة البيبان وقلعة مجانة'],'high','#1a3a5e','#6e291a','#1a3a5e','#cfa032','#f8f5ee',['arch',8,'oct','frame',1],'qalaa','diagonal','arches'],
+  ['35','w35','Boumerdes','Boumerdès','بومرداس',['Dellys old casbah & azure bay','Casbah de Dellys et baie azur','قصبة دلس العتيقة وخليجها الأزرق'],'north','#154275','#0d5c4c','#154275','#d4a22c','#f7fafb',['palace8',8,'cross','petal',2],'qasr_azur','tapis','qasr'],
+  ['36','w36','El Tarf','El Tarf','الطارف',['El Kala lakes & coral reefs','Lacs d’El Kala et corail','بحيرات القالة وشعاب المرجان'],'north','#0e5440','#18406e','#8c2920','#cfa032','#f6faf7',['zellij16',16,'petal','diamond',3],'siniya_emeraude','radial','siniya'],
+  ['37','w37','Tindouf','Tindouf','تندوف',['Reguibat leather & Saharan sun','Cuir reguibat et soleil saharien','جلود الرقيبات وشمس الصحراء'],'sahara','#6e2618','#1e3659','#6e2618','#d49e26','#faf4e8',['tuareg',12,'star','dot',4],'shems','radial','khamsa'],
+  ['38','w38','Tissemsilt','Tissemsilt','تيسمسيلت',['Theniet El Had cedar crown','Cèdres de Theniet El Had','أرز ثنية الحد وجبال الونشريس'],'high','#0f4d36','#5e321a','#0f4d36','#cfa032','#f7f8f2',['floral',10,'rosette','tri',2],'khatam','diagonal','stars'],
+  ['39','w39','El Oued','El Oued','الوادي',['City of a Thousand Domes (Souf)','Ville aux Mille Coupoles','مدينة الألف قبة ووادي سوف'],'sahara','#1a365c','#136175','#8f521b','#d9a036','#f8f4ea',['dome',16,'rosette','dot',5],'qubba_turquoise','radial','qasr'],
+  ['40','w40','Khenchela','Khenchela','خنشلة',['Babar carpet & Aurès citadel','Tapis de Babar et citadelle','زربية بابار العريقة والأوراس'],'high','#821c22','#212224','#821c22','#c9962f','#faf6ee',['carpet',12,'diamond','star',1],'casbah','zigzag','zigzag'],
+  ['41','w41','Souk Ahras','Souk Ahras','سوق أهراس',['Thagaste & Madaure heritage','Thagaste et Madaure antiques','تراث طاغاست ومادور العريق'],'high','#592a1a','#18455e','#592a1a','#cfa032','#f8f4eb',['roman',10,'star','frame',2],'casbah','checker','guilloche'],
+  ['42','w42','Tipaza','Tipaza','تيبازة',['Royal Mausoleum & sea mosaics','Tombeau royal et mosaïques','الضريح الملكي الموريتاني وتيبازة'],'north','#153d6e','#82331f','#0f5946','#d4a12c','#f8f6ef',['roman',16,'ring','star',5],'qasr_azur','checker','guilloche'],
+  ['43','w43','Mila','Mila','ميلة',['Sidi Ghanem oldest mosque','Mosquée Sidi Ghanem (678)','مسجد سيدي غانم أقدم مساجد الجزائر'],'high','#0e523a','#1a3b66','#0e523a','#d4a02c','#f8f7f0',['floral',8,'arch','star',4],'siniya_emeraude','checker','siniya'],
+  ['44','w44','Ain Defla','Aïn Defla','عين الدفلى',['Miliana brass & Zaccar hills','Dinanderie de Miliana et Zaccar','نحاس مليانة المنقوش وجبل زكار'],'north','#18473c','#78321c','#18473c','#d4a028','#faf6ee',['floral',12,'oct','dot',1],'khatam','diagonal','stars'],
+  ['45','w45','Naama','Naâma','النعامة',['Aïn Séfra dunes & red ksour','Dunes d’Aïn Séfra et ksour','كثبان عين الصفراء والقصور'],'sahara','#782c18','#1b445e','#782c18','#d9a028','#fbf4e6',['carpet',10,'chevron','star',2],'sebka','tapis','entrelacs'],
+  ['46','w46','Ain Temouchent','Aïn Témouchent','عين تموشنت',['Siga Numidian pottery & coast','Poterie de Siga et littoral','فخار سيقا النوميدي وساحل بني صاف'],'north','#163e70','#0f5b52','#85311c','#d4a12c','#f7f9fb',['palace8',12,'diamond','dot',4],'qasr_azur','sebkaw','qasr'],
+  ['47','w47','Ghardaia','Ghardaïa','غرداية',['M’zab Pentapolis & carpets','Pentapole et tapis du M’zab','قصور وادي مزاب وزرابي غرداية'],'sahara','#703819','#1d596e','#8f4420','#c9962f','#fbf6ea',['carpet',8,'cross','chevron',3],'sebka','tapis','sebka'],
+  ['48','w48','Relizane','Relizane','غليزان',['Kalaa Beni Rached weaving','Tissage de Kalaa Beni Rached','نسيج قلعة بني راشد التاريخي'],'north','#5c2618','#12523d','#5c2618','#cfa032','#f9f5eb',['arch',8,'diamond','tri',2],'qalaa','diagonal','arches'],
+  ['49','w49','Timimoun','Timimoun','تيميمون',['Red Oasis of Gourara & Ahellil','Oasis rouge et chant Ahellil','الواحة الحمراء وتراث الأهليل'],'sahara','#822c18','#1b522e','#8a4c14','#d9a21b','#fbf3e4',['ksar',16,'star','diamond',5],'shems','radial','khamsa'],
+  ['50','w50','Bordj Badji Mokhtar','Bordj Badji Mokhtar','برج باجي مختار',['Tanezrouft desert & starlight','Désert du Tanezrouft et étoiles','صحراء تنزروفت ونجوم الجنوب'],'sahara','#1b285c','#6e3018','#1b285c','#d6a024','#faf6ee',['tuareg',8,'star','tri',3],'sebka','radial','zigzag'],
+  ['51','w51','Ouled Djellal','Ouled Djellal','أولاد جلال',['Ziban steppe & noble craft','Steppe des Ziban et artisanat','بادية الزيبان والحِرف التقليدية'],'sahara','#6e3218','#145242','#6e3218','#d49e26','#fbf5e8',['carpet',8,'rosette','dot',4],'sebka','tapis','sebka'],
+  ['52','w52','Beni Abbes','Béni Abbès','بني عباس',['Pearl of Saoura & palm oasis','Perle de la Saoura et oasis','لؤلؤة الساورة وواحة النخيل'],'sahara','#7a2c1c','#0f5742','#7a2c1c','#d6a028','#faf4e8',['ksar',10,'rosette','star',2],'shems','radial','entrelacs'],
+  ['53','w53','In Salah','In Salah','عين صالح',['Tidikelt foggaras & honey sand','Foggaras du Tidikelt et sable','فقارات تيديكلت ورمال عين صالح'],'sahara','#732e16','#1b465c','#732e16','#d9a226','#fbf5e8',['floral',12,'star','chevron',3],'najma_miel','tapis','siniya'],
+  ['54','w54','In Guezzam','In Guezzam','عين قزام',['Far South silver & indigo','Argent du Grand Sud et indigo','فضة أقصى الجنوب ونيلة الطوارق'],'sahara','#19285e','#344782','#8a5216','#d9a21b','#f8f9f5',['tuareg',10,'cross','star',2],'sebka','checker','zigzag'],
+  ['55','w55','Touggourt','Touggourt','تقرت',['Ben Djellab domes & Oued Righ','Coupoles Ben Djellab et Oued Righ','قباب بني جلاب وواحات وادي ريغ'],'sahara','#184263','#0f5c46','#85441a','#d4a02c','#f9f6ec',['dome',8,'oct','star',3],'qubba_turquoise','radial','qasr'],
+  ['56','w56','Djanet','Djanet','جانت',['Tassili n’Ajjer & Sebeïba','Tassili n’Ajjer et Sebeïba','طاسيلي ناجر واحتفال السبيبة'],'sahara','#182a63','#7a2b1a','#182a63','#d9a21b','#f8f6ee',['tuareg',16,'rosette','diamond',5],'shems','radial','zigzag'],
+  ['57','w57','El M’Ghair','El M’Ghair','المغير',['Chott Melrhir & golden dates','Chott Melrhir et dattes d’or','شط ملغيغ وواحات النخيل'],'sahara','#145240','#6e3418','#145240','#d49f28','#f9f6ec',['zellij16',12,'diamond','petal',2],'khatam','tapis','stars'],
+  ['58','w58','El Meniaa','El Meniaa','المنيعة',['El Goléa citadel & ksar arch','Citadelle d’El Goléa et ksar','قصر القليعة العتيق وواحة المنيعة'],'sahara','#732a1a','#145448','#732a1a','#d6a028','#faf4e8',['ksar',8,'oct','arch',3],'qalaa','radial','arches'],
+  ['59','w59','Aflou','Aflou','أفلو',['Aflou Djebel Amour royal rug','Tapis royal d’Aflou (Djebel Amour)','زربية أفلو العريقة بجبل عمور'],'new','#6e241e','#1c3b5e','#6e241e','#d49e26','#faf5eb',['carpet',12,'chevron','diamond',3],'sebka','tapis','zigzag'],
+  ['60','w60','Barika','Barika','بريكة',['Historic Tobna & Hodna gate','Tobna historique et porte du Hodna','طبنة التاريخية وبوابة الحضنة'],'new','#5e2716','#12523d','#5e2716','#cfa032','#f8f4ea',['arch',12,'star','diamond',4],'qalaa','diagonal','arches'],
+  ['61','w61','El Kantara','El Kantara','القنطرة',['Roman bridge & Sahara Gate','Pont romain et Porte du Sahara','الجسر الروماني وبوابة الصحراء'],'new','#7a2d1a','#145446','#7a2d1a','#d6a028','#faf4e6',['ksar',8,'arch','frame',4],'qalaa','diagonal','arches'],
+  ['62','w62','Bir El Ater','Bir El Ater','بئر العاتر','Aterian heritage & stone steppe'.split('|').length?['Aterian prehistory & steppe','Préhistoire atérienne et steppe','الحضارة العاترية والهضاب الشرقية']:[],'new','#54291b','#1d3a59','#54291b','#cfa032','#f8f4eb',['roman',6,'diamond','tri',2],'casbah','checker','guilloche'],
+  ['63','w63','El Aricha','El Aricha','العريشة',['Tlemcen steppe & Zianid border','Steppe de Tlemcen et zellige','سهوب العريشة وزليج تلمسان'],'new','#0e4f3e','#6e301a','#0e4f3e','#d49e28','#f9f6ee',['zellij16',12,'star','tri',1],'siniya_emeraude','sebkaw','siniya'],
+  ['64','w64','Ksar Chellala','Ksar Chellala','قصر الشلالة',['Taguin heritage & high ksar','Patrimoine de Taguin et ksar','تراث طاقين وقصر الشلالة'],'new','#662a18','#19465c','#662a18','#cfa032','#faf5eb',['arch',10,'cross','dot',1],'qalaa','tapis','arches'],
+  ['65','w65','Ain Ouessara','Aïn Ouessara','عين وسارة',['Heart of Hauts Plateaux','Cœur des Hauts Plateaux','قلب الهضاب العليا الجزائرية'],'new','#1a3c5e','#702e1a','#1a3c5e','#d49e28','#f8f6ee',['floral',8,'diamond','star',5],'khatam','diagonal','sebka'],
+  ['66','w66','Messaad','Messaad','مسعد',['Castellum Dimmidi & Naïli rug','Castellum Dimmidi et tapis naïli','قلعة ديميدي وزربية مسعد النايلية'],'new','#782420','#1c3d57','#782420','#d49c26','#faf4ea',['carpet',16,'star','chevron',1],'sebka','zigzag','zigzag'],
+  ['67','w67','Ksar El Boukhari','Ksar El Boukhari','قصر البخاري',['Titteri fortress & carved arch','Forteresse du Titteri et arcs','قلعة قصر البخاري وأقواس التيطري'],'new','#17473c','#6e261c','#17473c','#cfa032','#f9f6ee',['arch',8,'rosette','petal',5],'qalaa','checker','arches'],
+  ['68','w68','Bou Saada','Bou Saâda','بوسعادة',['City of Happiness & oasis light','Cité du Bonheur et lumière d’oasis','مدينة السعادة ونور الواحة'],'new','#782e18','#115442','#782e18','#d9a224','#fbf5e8',['dome',16,'star','petal',2],'rosace_solaire','radial','entrelacs'],
+  ['69','w69','El Abiodh Sidi Cheikh','El Abiodh Sidi Cheikh','الأبيض سيدي الشيخ',['Historic Zawiya & Saharan Atlas','Zawiya historique et Atlas saharien','الزاوية التاريخية والأطلس الصحراوي'],'new','#163b5e','#752e18','#163b5e','#d6a028','#faf5ea',['dome',10,'star','diamond',4],'shems','radial','stars']
 ];
-const PR = W69_RAW.map(([code, id, n, ar, o, reg, p, s, fn, gd, bg, t, fi, r, b]) => ({
-  code, id, n, ar, o, reg, p, s, fn, gd, bg, t, fi, r, b, g: 3, gl: 76,
-  cap: code === '00' ? 'الجزائر · Algérie' : `${code} · ${ar} · ${n}`
-}));
+const WSPEC = {};
+const PR = W69_RAW.map(([code, id, en, fr, ar, desc, reg, p, s, fn, gd, bg, spec, fi, r, b]) => {
+  WSPEC[id] = spec;
+  return {
+    code, id, n: en, en, fr, ar, o: desc[0], desc, reg, p, s, fn, gd, bg,
+    t: id, fi, r, b, g: 3, gl: 76,
+    cap: code === '00' ? 'الجزائر · Algérie' : `${code} · ${ar} · ${fr}`
+  };
+});
 const ALL_PRE = [...ZMASTER, ...PR];
 
 const OPT = {
@@ -1395,6 +1413,76 @@ function zellijPatternBody(s) {
   const p = state.p, sc = state.s, fn = state.fn, gd = state.gd, bg = state.bg;
   /* Crisp micro ceramic specular sheen overlay on every 100x100 pattern unit */
   const sheen = `<path d="M0 0L100 0L0 100Z" fill="#fff" opacity=".06"/><path d="M100 100L100 0L0 100Z" fill="#000" opacity=".08"/>`;
+  if (WSPEC[s]) {
+    const [arch, nPts, inner, sp, weave] = WSPEC[s];
+    let o = `<rect width="100" height="100" fill="${p}"/>`;
+    /* 1. Cultural Archetype Base Geometry */
+    if (arch === 'ksar') {
+      o += `<path d="M12 90V44A38 38 0 0 1 88 44V90Z" fill="${sc}" stroke="${bg}" stroke-width="2.2"/>`
+        + `<path d="${pts(starN(50, 52, 26, .66, nPts, -Math.PI / 2))}" fill="${fn}" stroke="${bg}" stroke-width="1.5"/>`;
+    } else if (arch === 'carpet') {
+      o += `<path d="M50 4L96 50L50 96L4 50Z" fill="${sc}" stroke="${bg}" stroke-width="2.2"/>`
+        + `<path d="M50 18L82 50L50 82L18 50Z" fill="${p}" stroke="${gd}" stroke-width="1.8"/>`
+        + `<path d="${pts(starN(50, 50, 22, .64, nPts, Math.PI / nPts))}" fill="${fn}" stroke="${bg}" stroke-width="1.3"/>`;
+    } else if (arch === 'tuareg') {
+      o += `<path d="M40 6H60V40H94V60H60V94H40V60H6V40H40Z" fill="${sc}" stroke="${bg}" stroke-width="2.1"/>`
+        + `<path d="${pts(starN(50, 50, 24, .58, nPts, -Math.PI / 2))}" fill="${p}" stroke="${gd}" stroke-width="1.6"/>`;
+    } else if (arch === 'kabyle') {
+      o += `<path d="M50 8L90 78H10Z" fill="${sc}" stroke="${bg}" stroke-width="2.2"/>`
+        + `<path d="M50 92L14 26H86Z" fill="${fn}" fill-opacity=".86" stroke="${bg}" stroke-width="1.6"/>`
+        + `<path d="${pts(starN(50, 50, 20, .64, nPts, -Math.PI / 2))}" fill="${p}" stroke="${gd}" stroke-width="1.4"/>`;
+    } else if (arch === 'roman') {
+      o += `<rect x="8" y="8" width="84" height="84" fill="${sc}" stroke="${bg}" stroke-width="2.2"/>`
+        + `<path d="${pts(polyN(50, 50, 38, 8, Math.PI / 8))}" fill="${p}" stroke="${gd}" stroke-width="1.8"/>`
+        + `<path d="${pts(starN(50, 50, 26, .74, nPts, -Math.PI / 2))}" fill="${fn}" stroke="${bg}" stroke-width="1.4"/>`;
+    } else if (arch === 'dome') {
+      o += `<circle cx="50" cy="50" r="44" fill="${sc}" stroke="${gd}" stroke-width="2.2"/>`
+        + `<path d="${pts(starN(50, 50, 36, .78, nPts, -Math.PI / 2))}" fill="${fn}" stroke="${bg}" stroke-width="1.6"/>`
+        + `<circle cx="50" cy="50" r="20" fill="${p}" stroke="${bg}" stroke-width="1.5"/>`;
+    } else if (arch === 'arch') {
+      o += `<path d="M8 92V42A42 42 0 0 1 92 42V92Z" fill="${sc}" stroke="${gd}" stroke-width="2"/>`
+        + `<path d="M22 92V48A28 28 0 0 1 78 48V92Z" fill="${p}" stroke="${bg}" stroke-width="1.8"/>`
+        + `<path d="${pts(starN(50, 54, 22, .68, nPts, -Math.PI / 2))}" fill="${fn}" stroke="${bg}" stroke-width="1.3"/>`;
+    } else if (arch === 'floral') {
+      o += `<path d="${circ(50, 26, 22) + circ(50, 74, 22) + circ(26, 50, 22) + circ(74, 50, 22)}" fill="${sc}" stroke="${bg}" stroke-width="1.6"/>`
+        + `<path d="${pts(starN(50, 50, 28, .72, nPts, -Math.PI / 2))}" fill="${p}" stroke="${bg}" stroke-width="1.6"/>`;
+    } else if (arch === 'zellij16') {
+      o += `<path d="${pts(starN(50, 50, 47, .58, nPts, -Math.PI / 2))}" fill="${sc}" stroke="${bg}" stroke-width="1.8"/>`
+        + `<path d="${pts(starN(50, 50, 26, .66, nPts, Math.PI / nPts))}" fill="${p}" stroke="${bg}" stroke-width="1.5"/>`;
+    } else {
+      o += `<path d="${pts(starN(50, 50, 45, .68, nPts, -Math.PI / 2))}" fill="${sc}" stroke="${bg}" stroke-width="2.2"/>`
+        + `<path d="${pts(starN(50, 50, 27, .66, nPts, Math.PI / nPts))}" fill="${fn}" stroke="${bg}" stroke-width="1.5"/>`;
+    }
+    /* 2. Unique Weave / Lattice Layer */
+    if (weave === 1) o += `<path d="M0 24L100 76M0 76L100 24" stroke="${bg}" stroke-width="2.8" opacity=".82"/>`;
+    else if (weave === 2) o += `<path d="M0 50L50 0L100 50L50 100Z" fill="none" stroke="${bg}" stroke-width="2.8" opacity=".86"/>`;
+    else if (weave === 3) o += `<path d="M50 0V100M0 50H100" stroke="${bg}" stroke-width="2.4" opacity=".68"/>`;
+    else if (weave === 4) o += `<circle cx="50" cy="50" r="34" fill="none" stroke="${gd}" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+    else if (weave === 5) o += `<path d="${pts(polyN(50, 50, 36, 8, Math.PI / 8))}" fill="none" stroke="${bg}" stroke-width="2" opacity=".84"/>`;
+    /* 3. Unique Center Jewel Emblem */
+    if (inner === 'star') o += `<path d="${pts(starN(50, 50, 13, .60, 8, -Math.PI / 2))}" fill="${gd}"/>`;
+    else if (inner === 'diamond') o += `<path d="M50 36L64 50L50 64L36 50Z" fill="${gd}" stroke="${p}" stroke-width="1.2"/>`;
+    else if (inner === 'oct') o += `<path d="${pts(polyN(50, 50, 12, 8, Math.PI / 8))}" fill="${gd}" stroke="${p}" stroke-width="1.2"/>`;
+    else if (inner === 'cross') o += `<path d="M45 37H55V45H63V55H55V63H45V55H37V45H45Z" fill="${gd}"/>`;
+    else if (inner === 'ring') o += `<circle cx="50" cy="50" r="11" fill="none" stroke="${gd}" stroke-width="3.2"/><circle cx="50" cy="50" r="4.5" fill="${bg}"/>`;
+    else if (inner === 'rosette') o += `<path d="${pts(starN(50, 50, 14, .70, 12, -Math.PI / 2))}" fill="${gd}"/><circle cx="50" cy="50" r="4" fill="${p}"/>`;
+    else if (inner === 'arch') o += `<path d="M41 60V48A9 9 0 0 1 59 48V60Z" fill="${gd}"/>`;
+    else if (inner === 'chevron') o += `<path d="M36 56L50 38L64 56L50 48Z" fill="${gd}"/>`;
+    else if (inner === 'tri') o += `<path d="M50 37L62 59H38Z" fill="${gd}"/>`;
+    else o += `<circle cx="50" cy="50" r="9" fill="${gd}"/>`;
+    /* 4. Unique Corner Spandrels */
+    for (const [cx, cy] of [[0, 0], [100, 0], [0, 100], [100, 100]]) {
+      if (sp === 'star') o += `<path d="${pts(starN(cx, cy, 18, .64, 8))}" fill="${gd}" stroke="${bg}" stroke-width="1.2"/>`;
+      else if (sp === 'diamond') o += `<path d="M${cx} ${cy - 15}L${cx + 15} ${cy}L${cx} ${cy + 15}L${cx - 15} ${cy}Z" fill="${gd}" stroke="${bg}" stroke-width="1.2"/>`;
+      else if (sp === 'dot') o += `<circle cx="${cx}" cy="${cy}" r="12" fill="${gd}" stroke="${bg}" stroke-width="1.5"/>`;
+      else if (sp === 'petal') o += `<path d="${pts(starN(cx, cy, 17, .74, 12))}" fill="${fn}" stroke="${gd}" stroke-width="1.2"/>`;
+      else if (sp === 'chevron') o += `<path d="M${cx - 14} ${cy}L${cx} ${cy - 14}L${cx + 14} ${cy}L${cx} ${cy + 14}Z" fill="${sc}" stroke="${gd}" stroke-width="1.6"/>`;
+      else if (sp === 'tri') o += `<path d="${pts(polyN(cx, cy, 16, 6, 0))}" fill="${gd}" stroke="${bg}" stroke-width="1.2"/>`;
+      else if (sp === 'frame') o += `<rect x="${cx - 12}" y="${cy - 12}" width="24" height="24" fill="${gd}" stroke="${bg}" stroke-width="1.3"/>`;
+      else o += `<circle cx="${cx}" cy="${cy}" r="10" fill="${fn}" stroke="${gd}" stroke-width="1.5"/>`;
+    }
+    return o + sheen;
+  }
   if (s === 'entrelacs_rouge') {
     return `<rect width="100" height="100" fill="${p}"/>`
       + `<path d="${pts(starN(50, 50, 34, .66, 8))}" fill="${sc}" stroke="${bg}" stroke-width="1.3"/>`
@@ -1733,9 +1821,14 @@ function init() {
         if (curReg !== 'new' && p.reg !== curReg) return false;
       }
       if (!q) return true;
-      return p.n.toLowerCase().includes(q) || p.ar.includes(q) || p.code.includes(q) || p.o.toLowerCase().includes(q);
+      return p.en.toLowerCase().includes(q) || p.fr.toLowerCase().includes(q) || p.ar.includes(q) || p.code.includes(q) || p.desc.some(d => d.toLowerCase().includes(q));
     });
-    $('pre').innerHTML = list.map(p => `<button type="button" class="pc" data-v="${p.id}" aria-pressed="${state.pid === p.id}"><span class="wth">${wilayaThumb(p)}${p.code !== '00' ? `<span class="wcode">${p.code}</span>` : ''}</span><span class="wmeta"><b>${p.n}</b><span class="ar">${p.ar}</span><small>${p.o}</small></span></button>`).join('');
+    $('pre').innerHTML = list.map(p => {
+      const title = LI === 2 ? p.ar : (LI === 1 ? p.fr : p.en);
+      const sub = LI === 2 ? `${p.fr} · ${p.en}` : p.ar;
+      const dsc = p.desc[LI] || p.desc[0];
+      return `<button type="button" class="pc" data-v="${p.id}" aria-pressed="${state.pid === p.id}"><span class="wth">${wilayaThumb(p)}${p.code !== '00' ? `<span class="wcode">${p.code}</span>` : ''}</span><span class="wmeta"><b>${title}</b><span class="ar" style="${LI === 2 ? 'font-size:.76rem;font-family:inherit;display:block' : ''}">${sub}</span><small>${dsc}</small></span></button>`;
+    }).join('');
     $('wcount').textContent = (list.length === PR.length ? '69 ' : list.length + ' ') + T('wilayas');
   };
   renderWilayas();
@@ -1788,6 +1881,12 @@ function init() {
   let st, sl;
   try { st = localStorage.getItem('zq-theme'); sl = localStorage.getItem('zq-lang'); } catch (e) {}
   setTheme(st || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
+  const _baseSetLang = setLang;
+  setLang = l => {
+    _baseSetLang(l);
+    $('wfind').placeholder = l === 'ar' ? 'ابحث باسم الولاية أو الرقم (مثلاً 25، قسنطينة، تلمسان)...' : (l === 'fr' ? 'Rechercher une wilaya ou un code (ex. 25, Constantine, قسنطينة)...' : 'Search wilaya or code (e.g. 25, Constantine, قسنطينة)...');
+    renderWilayas();
+  };
   fields(); sync(); setLang(LG.includes(sl) ? sl : 'en'); draw(true);
 }
 init();
