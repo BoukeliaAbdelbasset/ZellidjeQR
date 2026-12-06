@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zellidje QR · Algerian tilework QR codes</title>
-<meta name="author" content="Boukelia Abdelbasset">
-<meta name="copyright" content="© 2026 Boukelia Abdelbasset">
+<meta name="author" content="Boukelia Abdelbasset · بوقليع عبد الباسط">
+<meta name="copyright" content="© 2026 Boukelia Abdelbasset · بوقليع عبد الباسط">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--g:#006233;--r:#d21034;--paper:#f5f2e8;--card:#fffefa;--line:#dcd4c0;--ink:#10241a;--mut:#5b6a60;--inp:#fff;--on:#006233;--gold:#b8862b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -14,10 +14,20 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 'Alegreya 
 h1,h2,.disp{font-family:'Reem Kufi','Alegreya Sans',sans-serif;margin:0}
 .ar{font-family:Amiri,serif}
 .flag{height:7px;background:linear-gradient(90deg,var(--g) 50%,#fff 50%);border-bottom:3px solid var(--r)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
-.hd{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding-top:18px;padding-bottom:18px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 18px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:18px;padding-bottom:18px}
+.hd-brand{display:flex;align-items:center;gap:12px;min-width:220px}
 .hd h1{font-size:1.7rem;line-height:1.1}.hd p{margin:2px 0 0;color:var(--mut);font-size:.95rem}
-.hd .sp{flex:1;min-width:220px}.hd .row{gap:5px}
+.hd-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-inline-start:auto}
+.pill-group{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px -4px rgba(16,36,26,.14)}
+.pill-ico{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;color:var(--gold);flex-shrink:0}
+.pill-ico svg,.ibtn svg,.pbtn svg{width:15px;height:15px;display:block;flex-shrink:0}
+.pbtn{font:inherit;font-size:.86rem;font-weight:600;border:0;background:transparent;color:var(--mut);padding:5px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .18s,color .18s,box-shadow .18s}
+.pbtn:hover{color:var(--ink);background:rgba(0,98,51,.08)}
+.pbtn[aria-pressed=true]{background:var(--on);color:#fff;box-shadow:0 2px 6px rgba(0,98,51,.28)}
+.ibtn{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px -4px rgba(16,36,26,.12);transition:border-color .15s,transform .12s,background .15s}
+.ibtn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.ibtn svg{color:var(--gold)}
 .ft{border-top:1px solid var(--line);padding-top:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:.93rem;display:grid;gap:3px;text-align:center}.ft p{margin:0}[lang=ar] .pc .ar,[lang=ar] .zc .ar{display:none}
 .btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--inp);color:var(--ink);padding:8px 14px;border-radius:9px;cursor:pointer;transition:border-color .15s,background .15s}
 .btn:hover{border-color:var(--g)}
@@ -34,16 +44,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
 input[type=text],input[type=url],input[type=tel],input[type=email],select,textarea{display:block;width:100%;margin-top:3px;font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 input[type=range]{width:100%;accent-color:var(--on)}
-.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
 .zc{font:inherit;text-align:start;border:1.5px solid var(--line);background:var(--inp);color:var(--ink);border-radius:12px;padding:9px;cursor:pointer;display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;transition:border-color .15s,transform .12s,box-shadow .15s}
 .zc:hover{border-color:var(--gold);transform:translateY(-1px)}
 .zc[aria-pressed=true]{border-color:var(--on);box-shadow:0 0 0 2px var(--on)}
 .zc .zthumb{width:56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid #0002;flex-shrink:0;background:#fff}
 .zc .zthumb svg{display:block;width:100%;height:100%}
 .zc .zmeta{display:grid;gap:1px;min-width:0}
-.zc b{font-family:'Reem Kufi',sans-serif;font-weight:600;font-size:.95rem;line-height:1.15}
-.zc .ar{font-size:1rem;line-height:1.15;color:var(--gold)}
-.zc small{color:var(--mut);font-size:.82rem;line-height:1.2}
+.zc b{font-family:'Reem Kufi',sans-serif;font-weight:600;font-size:.94rem;line-height:1.15}
+.zc .ar{font-size:.98rem;line-height:1.15;color:var(--gold)}
+.zc small{color:var(--mut);font-size:.81rem;line-height:1.2}
 .pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
 .pc{font:inherit;text-align:start;border:1.5px solid var(--line);background:var(--inp);color:var(--ink);border-radius:11px;padding:10px;cursor:pointer;display:grid;gap:3px;transition:border-color .15s}
 .pc:hover{border-color:var(--gold)}
@@ -60,10 +70,18 @@ input[type=range]{width:100%;accent-color:var(--on)}
 .err{color:#fff;margin:0;text-align:center;padding:30px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .tag{font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(184,134,43,.14);color:var(--gold);border:1px solid rgba(184,134,43,.35)}
-#badge{font-weight:700;font-size:.9rem;padding:3px 11px;border-radius:99px;border:1px solid}
+#badge{font-weight:700;font-size:.88rem;padding:3px 11px;border-radius:99px;border:1px solid}
 .ok{color:#0b6b3a;background:#e4f5ea;border-color:#9ad3b0}.mid{color:#0b4d7a;background:#e2f0fa;border-color:#9cc6e6}.low{color:#7a4a00;background:#fdf0d2;border-color:#e6c072}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:14px}
+.meter{margin-bottom:12px}
+.mhead{display:flex;justify-content:space-between;font-size:.86rem;color:var(--mut);margin-bottom:5px}
+.mhead b{color:var(--ink)}
+.mbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.mfill{height:100%;border-radius:99px;background:var(--on);transition:width .25s,background .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px}
 .stats div{border:1px solid var(--line);border-radius:10px;padding:6px}.stats small{display:block;color:var(--mut);font-size:.82rem}.stats b{font-size:.95rem}
+.optrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.optrow label{margin:0;font-weight:600;color:var(--ink)}
+.optrow .btn{padding:5px 10px;font-size:.88rem}
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .ex .btn.p{background:var(--on);border-color:var(--on);color:#fff;font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#10241a;color:#fff;padding:10px 18px;border-radius:10px;transition:.25s;z-index:9}
@@ -73,19 +91,39 @@ input[type=range]{width:100%;accent-color:var(--on)}
 <body>
 <div class="flag"></div>
 <header class="wrap hd">
- <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#006233" stroke="#b8862b" stroke-width="2"/><circle cx="22" cy="24" r="12" fill="#fff"/><circle cx="26" cy="24" r="10" fill="#006233"/><path id="mk" fill="#d21034"/></svg>
- <div class="sp"><h1>Zellidje QR</h1><p>QR codes in Algerian tilework</p></div>
- <div class="row" id="lang" role="group" aria-label="Language"><button class="chip" type="button" data-v="ar">العربية</button><button class="chip" type="button" data-v="en">English</button><button class="chip" type="button" data-v="fr">Français</button></div>
- <div class="row" id="thm" role="group" aria-label="Theme"><button class="chip" type="button" data-v="light">Light</button><button class="chip" type="button" data-v="dark">Dark</button></div>
- <button class="btn" id="rnd" type="button">Surprise me</button>
- <button class="btn" id="rst" type="button">Reset</button>
+ <div class="hd-brand">
+  <svg id="hdrFlag" width="54" height="38" viewBox="0 0 54 38" aria-hidden="true" style="border-radius:6px;box-shadow:0 2px 8px #0002;flex-shrink:0"><defs><clipPath id="hf"><rect x="1" y="1" width="52" height="36" rx="5"/></clipPath></defs><g clip-path="url(#hf)"><rect x="1" y="1" width="26" height="36" fill="#006233"/><rect x="27" y="1" width="26" height="36" fill="#ffffff"/><path id="mkc" fill="#d21034"/><path id="mk" fill="#d21034"/></g><rect x="1" y="1" width="52" height="36" rx="5" fill="none" stroke="#b8862b" stroke-width="2"/></svg>
+  <div><h1>Zellidje QR</h1><p>QR codes in Algerian tilework</p></div>
+ </div>
+ <div class="hd-tools">
+  <button class="ibtn" id="rnd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3v4M21 5h-4M5 17v4M7 19H3"/></svg><span>Surprise me</span></button>
+  <button class="ibtn" id="rst" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>
+  <div class="pill-group" id="lang" role="group" aria-label="Language">
+   <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+   <button class="pbtn" type="button" data-v="ar">العربية</button>
+   <button class="pbtn" type="button" data-v="en">English</button>
+   <button class="pbtn" type="button" data-v="fr">Français</button>
+  </div>
+  <div class="pill-group" id="thm" role="group" aria-label="Theme">
+   <button class="pbtn" type="button" data-v="light" aria-label="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Light</span></button>
+   <button class="pbtn" type="button" data-v="dark" aria-label="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Dark</span></button>
+  </div>
+ </div>
 </header>
 <main class="wrap grid">
  <aside class="view">
   <div class="wall" id="stage"></div>
   <div class="card">
    <div class="top"><h2>Scan check</h2><span id="badge"></span></div>
+   <div class="meter">
+    <div class="mhead"><span>Readability score</span><b id="sscore"></b></div>
+    <div class="mbar"><div class="mfill" id="sbar" style="width:95%"></div></div>
+   </div>
    <div class="stats"><div><small>QR version</small><b id="sv"></b></div><div><small>Contrast</small><b id="sc"></b></div><div><small>Correction</small><b id="se"></b></div></div>
+   <div class="optrow">
+    <label class="chk" style="margin:0"><input type="checkbox" id="scanBoost">Enhanced QR reading</label>
+    <button class="btn" id="opt" type="button">Optimize for scan</button>
+   </div>
    <label for="px" style="margin:0">PNG size</label>
    <select id="px"><option value="512">512 px · web</option><option value="1024">1024 px · standard</option><option value="2048" selected>2048 px · print</option></select>
    <div class="ex"><button class="btn p" id="dpng" type="button">Download PNG</button><button class="btn p" id="dsvg" type="button">Download SVG</button></div>
@@ -97,8 +135,8 @@ input[type=range]{width:100%;accent-color:var(--on)}
    <div class="row" id="tabs" role="group" aria-label="Content type"></div><div id="fields"></div></section>
 
   <section class="card">
-   <div class="top"><h2>Traditional Zellidje Master Patterns</h2><span class="tag">9 authentic motifs</span></div>
-   <p class="hint">Hand-cut geometric star rosettes, woven strapwork, and qandil tessellations faithful to traditional Algerian ceramic tilework.</p>
+   <div class="top"><h2>Traditional Algerian Zellidje Patterns</h2><span class="tag">15 authentic motifs</span></div>
+   <p class="hint">Hand-cut geometric star rosettes, woven strapwork, and historical palace tilework from Qal‘at Bani Hammad, Tlemcen, Constantine, and the Casbah of Algiers.</p>
    <div class="zgrid" id="zpre"></div>
   </section>
 
@@ -114,8 +152,12 @@ input[type=range]{width:100%;accent-color:var(--on)}
     <label class="chk"><input type="checkbox" id="relief">Ceramic inlay &amp; relief</label>
     <label class="chk"><input type="checkbox" id="center">Crescent &amp; star centre</label>
    </div>
-   <div class="g2"><label>Centre letters (optional)<input type="text" id="mono" maxlength="3"></label><label>Caption<input type="text" id="cap" maxlength="40"></label>
-   <label>Error correction<select id="ecc"><option value="H">High · 30% (best with centre)</option><option value="Q">Quartile · 25%</option><option value="M">Medium · 15%</option><option value="L">Low · 7%</option></select></label></div></section>
+   <div class="g2">
+    <label>Algerian flag position<select id="flagPos"><option value="center">Middle of QR</option><option value="top">Top of QR</option><option value="both">Top &amp; Middle</option><option value="none">No flag</option></select></label>
+    <label>Centre letters (optional)<input type="text" id="mono" maxlength="3"></label>
+    <label>Caption<input type="text" id="cap" maxlength="40"></label>
+    <label>Error correction<select id="ecc"><option value="H">High · 30% (best with centre)</option><option value="Q">Quartile · 25%</option><option value="M">Medium · 15%</option><option value="L">Low · 7%</option></select></label>
+   </div></section>
  </div>
 </main>
 <footer class="wrap ft"><p>© 2026 Boukelia Abdelbasset. All rights reserved.</p><p>Designed and developed by Boukelia Abdelbasset</p><p>QR encoder adapted from Project Nayuki (MIT licence).</p></footer>
@@ -264,10 +306,12 @@ const QRCore = (() => {
     drawFinderPattern(size - 4, 3);
     drawFinderPattern(3, size - 4);
     const alignPatPos = getAlignmentPatternPositions(version);
+    const alignCenters = [];
     const numAlign = alignPatPos.length;
     for (let i = 0; i < numAlign; i++) for (let j = 0; j < numAlign; j++) {
       if ((i === 0 && j === 0) || (i === 0 && j === numAlign - 1) || (i === numAlign - 1 && j === 0)) continue;
       const cx = alignPatPos[i], cy = alignPatPos[j];
+      alignCenters.push([cx, cy]);
       for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
         setFunctionModule(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
       }
@@ -364,7 +408,7 @@ const QRCore = (() => {
     }
     applyMask(bestMask);
     drawFormatBits(bestMask);
-    return { version, size, modules, byteLength: bytes.length, ecl: eclKey };
+    return { version, size, modules, isFunction, alignCenters, byteLength: bytes.length, ecl: eclKey };
   }
   return { encodeText };
 })();
@@ -385,24 +429,38 @@ const circ = (x, y, r) => `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 1 ${f(2 * r)
 /* Authentic Algerian Zellidje tile cuts (base shape) */
 function tile(s, x, y, h, r = 0, q = 0) {
   const P = (...a) => pts(a.map(([u, v]) => [x + u * h, y + v * h]));
-  if (s == 'entrelacs_rouge') return pts(starN(x, y, h * 1.07, .72, 8, -Math.PI / 2));
+  if (s == 'entrelacs_rouge') return pts(starN(x, y, h * 1.07, .74, 8, -Math.PI / 2));
   if (s == 'siniya_emeraude') return (r + q) % 2 === 0
-    ? pts(starN(x, y, h * 1.12, .66, 16, -Math.PI / 2))
-    : pts(starN(x, y, h * 1.05, .74, 8, -Math.PI / 2));
+    ? pts(starN(x, y, h * 1.12, .68, 16, -Math.PI / 2))
+    : pts(starN(x, y, h * 1.05, .75, 8, -Math.PI / 2));
   if (s == 'qasr_azur') return pts(starN(x, y, h * 1.08, .78, 8, -Math.PI / 2));
-  if (s == 'rosace_solaire') return pts(starN(x, y, h * 1.09, .76, 12, -Math.PI / 2));
-  if (s == 'najma_miel') return pts(starN(x, y, h * 1.13, .58, 12, -Math.PI / 2));
-  if (s == 'entrelacs_poly') return pts(starN(x, y, h * 1.09, .70, 8, Math.PI / 8));
+  if (s == 'rosace_solaire') return pts(starN(x, y, h * 1.09, .78, 12, -Math.PI / 2));
+  if (s == 'najma_miel') return pts(starN(x, y, h * 1.12, .62, 12, -Math.PI / 2));
+  if (s == 'entrelacs_poly') return pts(starN(x, y, h * 1.09, .72, 8, Math.PI / 8));
   if (s == 'qandil_noir') {
-    if ((r + q) % 2 === 0) return pts(starN(x, y, h * 1.08, .68, 8, -Math.PI / 2));
+    if ((r + q) % 2 === 0) return pts(starN(x, y, h * 1.08, .70, 8, -Math.PI / 2));
     return (r % 2 === 0)
-      ? P([0, -1.04], [.68, -.48], [.68, .48], [0, 1.04], [-.68, .48], [-.68, -.48])
-      : P([-1.04, 0], [-.48, -.68], [.48, -.68], [1.04, 0], [.48, .68], [-.48, .68]);
+      ? P([0, -1.04], [.70, -.48], [.70, .48], [0, 1.04], [-.70, .48], [-.70, -.48])
+      : P([-1.04, 0], [-.48, -.70], [.48, -.70], [1.04, 0], [.48, .70], [-.48, .70]);
   }
   if (s == 'qubba_turquoise') return pts(starN(x, y, h * 1.08, .80, 16, -Math.PI / 2));
   if (s == 'tlemcen_vert') return (r + q) % 2 === 0
-    ? pts(starN(x, y, h * 1.13, .60, 16, -Math.PI / 2))
-    : pts(starN(x, y, h * 1.06, .66, 8, Math.PI / 8));
+    ? pts(starN(x, y, h * 1.12, .64, 16, -Math.PI / 2))
+    : pts(starN(x, y, h * 1.06, .70, 8, Math.PI / 8));
+  /* 6 New Historically Grounded Algerian Zellidje Motifs */
+  if (s == 'mechouar_zianid') return (r + q) % 2 === 0
+    ? pts(starN(x, y, h * 1.10, .72, 16, -Math.PI / 2))
+    : pts(polyN(x, y, h * 1.03, 8, Math.PI / 8));
+  if (s == 'qalaa_star') return (r + q) % 2 === 0
+    ? pts(starN(x, y, h * 1.08, .66, 8, -Math.PI / 2))
+    : P([-.44, -1], [.44, -1], [.44, -.44], [1, -.44], [1, .44], [.44, .44], [.44, 1], [-.44, 1], [-.44, .44], [-1, .44], [-1, -.44], [-.44, -.44]);
+  if (s == 'boumediene_mihrab') return pts(starN(x, y, h * 1.09, .76, 8, Math.PI / 8));
+  if (s == 'mustapha_pacha') return circ(x, y - h * .46, h * .52) + circ(x, y + h * .46, h * .52) + circ(x - h * .46, y, h * .52) + circ(x + h * .46, y, h * .52) + P([-.6, -.6], [.6, -.6], [.6, .6], [-.6, .6]);
+  if (s == 'bastion23_rais') return pts(starN(x, y, h * 1.10, .64, 8, -Math.PI / 2));
+  if (s == 'ahmed_bey_qasr') return (r + q) % 2 === 0
+    ? pts(polyN(x, y, h * 1.04, 8, Math.PI / 8))
+    : pts(starN(x, y, h * 1.09, .72, 8, -Math.PI / 2));
+  /* Classic regional tile cuts */
   if (s == 'khatam') return pts(star(x, y, h * 1.08));
   if (s == 'kronfla') return circ(x, y - h / 2, h / 2) + circ(x, y + h / 2, h / 2) + circ(x - h / 2, y, h / 2) + circ(x + h / 2, y, h / 2) + P([-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]);
   if (s == 'sebka') return P([0, -1.12], [1.12, 0], [0, 1.12], [-1.12, 0]);
@@ -427,33 +485,33 @@ function tileInlay(s, x, y, h, r, q) {
     const k = h * .94;
     ribbon += `M${f(x - k)} ${f(y - k * .32)}L${f(x + k)} ${f(y + k * .32)}M${f(x + k)} ${f(y - k * .32)}L${f(x - k)} ${f(y + k * .32)}`;
     gold += pts(polyN(x, y, h * .22, 8, Math.PI / 8));
-  } else if (s == 'siniya_emeraude') {
+  } else if (s == 'siniya_emeraude' || s == 'tlemcen_vert' || s == 'mechouar_zianid') {
     gold += pts(starN(x, y, h * .26, .64, 8, -Math.PI / 2));
-  } else if (s == 'qasr_azur') {
+  } else if (s == 'qasr_azur' || s == 'ahmed_bey_qasr') {
     white += pts(polyN(x, y, h * .64, 8, Math.PI / 8));
-    gold += pts(starN(x, y, h * .30, .62, 8, -Math.PI / 2));
-  } else if (s == 'rosace_solaire') {
-    gold += pts(starN(x, y, h * .30, .66, 8, -Math.PI / 2));
+    gold += pts(starN(x, y, h * .28, .62, 8, -Math.PI / 2));
+  } else if (s == 'rosace_solaire' || s == 'mustapha_pacha') {
+    gold += pts(starN(x, y, h * .28, .66, 8, -Math.PI / 2));
   } else if (s == 'najma_miel') {
-    gold += pts(starN(x, y, h * .34, .60, 8, -Math.PI / 2));
-  } else if (s == 'entrelacs_poly') {
-    const k = h * .96;
+    gold += pts(starN(x, y, h * .32, .60, 8, -Math.PI / 2));
+  } else if (s == 'entrelacs_poly' || s == 'boumediene_mihrab') {
+    const k = h * .94;
     ribbon += `M${f(x - k)} ${f(y)}L${f(x)} ${f(y - k)}L${f(x + k)} ${f(y)}L${f(x)} ${f(y + k)}Z`;
-    gold += pts(starN(x, y, h * .30, .65, 8, -Math.PI / 2));
+    gold += pts(starN(x, y, h * .28, .65, 8, -Math.PI / 2));
   } else if (s == 'qandil_noir') {
     if ((r + q) % 2 === 0) gold += circ(x, y, h * .14);
   } else if (s == 'qubba_turquoise') {
     white += pts(polyN(x, y, h * .62, 12, Math.PI / 12));
-    gold += pts(starN(x, y, h * .28, .66, 8, -Math.PI / 2));
-  } else if (s == 'tlemcen_vert') {
-    gold += pts(starN(x, y, h * .28, .62, 8, -Math.PI / 2));
+    gold += pts(starN(x, y, h * .26, .66, 8, -Math.PI / 2));
+  } else if (s == 'qalaa_star' || s == 'bastion23_rais') {
+    gold += pts([[x, y - h * .28], [x + h * .28, y], [x, y + h * .28], [x - h * .28, y]]);
   } else {
     gold += circ(x, y, h * .16);
   }
   return { gold, white, ribbon };
 }
 
-/* 9 Master Zellidje Patterns matching the 3x3 traditional tilework reference */
+/* 15 Authentic Traditional Algerian Zellidje Master Patterns (9 reference motifs + 6 historic Algerian palace motifs) */
 const ZMASTER = [
   ['entrelacs_rouge', 'Crimson Strapwork', 'توريق أحمر', 'Woven ivory ribbons & 8-star', '#7d2224', '#561518', '#7d2224', '#e5dcc7', '#f5f0e3', 'entrelacs_rouge', 'entrelacs_rouge', 'diagonal', 'entrelacs', 3, 74, 'الزليج الجزائري · توريق'],
   ['siniya_emeraude', 'Teal & Navy Siniya', 'صينية زمردية', '16-point teal & navy rosette', '#153052', '#116354', '#153052', '#2ca18c', '#f8faf8', 'siniya_emeraude', 'siniya_emeraude', 'radial', 'siniya', 3, 78, 'صينية الزليج · Siniya'],
@@ -463,24 +521,31 @@ const ZMASTER = [
   ['entrelacs_poly', 'Polychrome Entrelacs', 'تداخل الألوان', 'Emerald, burgundy & gold weave', '#165e33', '#5c1622', '#174f85', '#d98f1e', '#f7f4ec', 'entrelacs_poly', 'entrelacs_poly', 'sebkaw', 'entrelacs', 3, 76, 'تداخل الزليج · Entrelacs'],
   ['qandil_noir', 'Monochrome Qandil', 'قنديل أبيض وأسود', 'Classic black stars & lanterns', '#141618', '#25292d', '#141618', '#8a8579', '#f7f5ef', 'qandil_noir', 'qandil_noir', 'checker', 'qandil', 4, 68, 'الزليج التقليدي · Qandil'],
   ['qubba_turquoise', 'Turquoise Qubba', 'قبة فيروزية', 'Domed teal, navy & bronze rings', '#1a365c', '#136175', '#8f521b', '#d9a036', '#f8f4ea', 'qubba_turquoise', 'qubba_turquoise', 'radial', 'qasr', 3, 78, 'القبة الفيروزية · Qubba'],
-  ['tlemcen_vert', 'Tlemcen Starburst', 'شمس تلمسان', 'Emerald, pine & olive 16-star', '#0b473b', '#0d5e3b', '#0b473b', '#7a9e22', '#f9faf6', 'tlemcen_vert', 'tlemcen_vert', 'radial', 'siniya', 3, 78, 'تلمسان الزمردية · Tlemcen']
+  ['tlemcen_vert', 'Tlemcen Starburst', 'شمس تلمسان', 'Emerald, pine & olive 16-star', '#0b473b', '#0d5e3b', '#0b473b', '#7a9e22', '#f9faf6', 'tlemcen_vert', 'tlemcen_vert', 'radial', 'siniya', 3, 78, 'تلمسان الزمردية · Tlemcen'],
+  /* 6 New Historically Grounded Algerian Zellidje Patterns */
+  ['mechouar_zianid', 'El Mechouar Palace', 'قصر المشور · تلمسان', 'Zianid royal cobalt & emerald', '#0c4a3e', '#17437a', '#8c5a14', '#d4a332', '#f9f6ed', 'mechouar_zianid', 'siniya_emeraude', 'sebkaw', 'siniya', 3, 80, 'قصر المشور · تلمسان'],
+  ['qalaa_star', 'Qal‘at Bani Hammad', 'قلعة بني حماد', '11th c. Hammadid star & cross', '#5e2314', '#0e523a', '#5e2314', '#c98e27', '#f7f1e3', 'qalaa_star', 'entrelacs_rouge', 'checker', 'entrelacs', 3, 70, 'قلعة بني حماد · 1007م'],
+  ['boumediene_mihrab', 'Sidi Boumediene', 'سيدي بومدين · تلمسان', '1339 mosque lapis & amber mosaic', '#12306b', '#0d5446', '#8a4a12', '#d9a22b', '#f8f5ec', 'boumediene_mihrab', 'qasr_azur', 'diagonal', 'qasr', 3, 78, 'مسجد سيدي بومدين · تلمسان'],
+  ['mustapha_pacha', 'Dar Mustapha Pacha', 'دار مصطفى باشا · القصبة', 'Casbah Algiers blue & floral faience', '#164587', '#0f5c42', '#9e5c10', '#d9a21b', '#faf8f0', 'mustapha_pacha', 'rosace_solaire', 'checker', 'rosace', 3, 76, 'دار مصطفى باشا · القصبة'],
+  ['bastion23_rais', 'Palais des Raïs', 'قصر الرياس · حصن 23', 'Algiers Regency compass & sea tiles', '#103b66', '#10616b', '#8f241e', '#cfa032', '#f7f8f5', 'bastion23_rais', 'qubba_turquoise', 'tapis', 'qasr', 3, 75, 'قصر الرياس · الجزائر'],
+  ['ahmed_bey_qasr', 'Palais Ahmed Bey', 'قصر أحمد باي · قسنطينة', 'Constantine Prussian blue & carmine', '#16355e', '#7a1c24', '#12594a', '#cfa134', '#faf7ef', 'ahmed_bey_qasr', 'qasr_azur', 'diagonal', 'entrelacs', 3, 76, 'قصر أحمد باي · قسنطينة']
 ].map(([id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap]) => ({ id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap, master: true }));
 
 const PR = [
-  ['dzayer', 'Dzayer', 'الجزائر', 'National colours', '#006233', '#d21034', '#d21034', '#b8862b', '#fbf9f3', 'khatam', 'khatam', 'flag', 'stars', 7, 70, 'الجزائر · Algérie'],
-  ['tlemcen', 'Tlemcen', 'تلمسان', 'Mansourah zellij', '#0d4f3c', '#1d5fa3', '#8a5a14', '#c9962f', '#faf7ee', 'khatam', 'khatam', 'diagonal', 'sebka', 6, 75, 'تلمسان · Tlemcen'],
-  ['constantine', 'Constantine', 'قسنطينة', 'Ahmed Bey palace', '#17406f', '#1c7a84', '#a0402a', '#c9962f', '#fbf8f1', 'kronfla', 'kronfla', 'diagonal', 'stars', 7, 68, 'قسنطينة · Constantine'],
-  ['alger', 'Alger', 'الجزائر العاصمة', 'Casbah faience', '#1f4c8f', '#9a6b0e', '#0f6b4f', '#d9a21b', '#faf7ee', 'casbah', 'casbah', 'checker', 'sebka', 8, 66, 'القصبة · Alger'],
-  ['kabylie', 'Kabylie', 'القبائل', 'Beni Yenni enamel', '#1f5c3b', '#c0392b', '#1d3f73', '#d9a21b', '#fbf8f1', 'kabyle', 'sebka', 'zigzag', 'zigzag', 8, 60, 'القبائل · Kabylie'],
-  ['mzab', 'Ghardaïa', 'غرداية', 'M’zab carpets', '#7a3f1d', '#2f6f86', '#b0562a', '#c9962f', '#fbf6ea', 'mzab', 'sebka', 'tapis', 'sebka', 8, 45, 'غرداية · Ghardaïa'],
-  ['hoggar', 'Hoggar', 'الأهقار', 'Tuareg indigo', '#1a2760', '#3a4f9a', '#a8701a', '#d9a21b', '#fbf8f1', 'sebka', 'sebka', 'checker', 'zigzag', 7, 55, 'الأهقار · Hoggar'],
-  ['qalaa', 'Qal‘a', 'قلعة بني حماد', 'Hammadid, 11th c.', '#7a2d1a', '#1f5d3a', '#5a2013', '#c58b2a', '#f9f4ea', 'qalaa', 'qalaa', 'diagonal', 'arches', 8, 50, 'قلعة بني حماد'],
-  ['aures', 'Aurès', 'الأوراس', 'Chaoui weaving', '#8e1b22', '#23211f', '#8e1b22', '#b8862b', '#faf6ee', 'mzab', 'casbah', 'zigzag', 'zigzag', 8, 35, 'الأوراس · Aurès'],
-  ['timgad', 'Timgad', 'تيمقاد', 'Roman mosaics', '#2b2623', '#a2412a', '#a2412a', '#b8862b', '#f7f0e1', 'tessera', 'casbah', 'checker', 'guilloche', 6, 40, 'تيمقاد · Timgad'],
-  ['sahara', 'Sahara', 'الصحراء', 'Red oasis of Timimoun', '#8a3b1f', '#2f5a2a', '#a8701a', '#d9a21b', '#fbf3e4', 'shems', 'shems', 'radial', 'khamsa', 7, 60, 'الصحراء · Sahara'],
-  ['khamsa', 'Khamsa', 'الخمسة', 'Protective charm', '#17406f', '#1c7a84', '#17406f', '#c9962f', '#fbf8f1', 'khamsa', 'khatam', 'tapis', 'khamsa', 9, 65, 'الخمسة · Khamsa'],
-  ['lale', 'Alger blooms', 'ورود الجزائر', 'Ottoman-era faience', '#1f4c8f', '#0f6b4f', '#b0392b', '#d9a21b', '#fbf9f2', 'lale', 'casbah', 'diagonal', 'lale', 8, 70, 'القصبة · Alger'],
-  ['tabzimt', 'Beni Yenni', 'بني يني', 'Silver fibula', '#1c4f4a', '#c2452d', '#1e3f78', '#d9a21b', '#fbf8f1', 'tabzimt', 'sebka', 'sebkaw', 'zigzag', 7, 75, 'بني يني · Kabylie']
+  ['dzayer', 'Dzayer', 'الجزائر', 'National colours', '#006233', '#d21034', '#d21034', '#b8862b', '#fbf9f3', 'khatam', 'khatam', 'flag', 'stars', 5, 70, 'الجزائر · Algérie'],
+  ['tlemcen', 'Tlemcen', 'تلمسان', 'Mansourah zellij', '#0d4f3c', '#1d5fa3', '#8a5a14', '#c9962f', '#faf7ee', 'khatam', 'khatam', 'diagonal', 'sebka', 4, 75, 'تلمسان · Tlemcen'],
+  ['constantine', 'Constantine', 'قسنطينة', 'Ahmed Bey palace', '#17406f', '#14626b', '#a0402a', '#c9962f', '#fbf8f1', 'kronfla', 'kronfla', 'diagonal', 'stars', 5, 68, 'قسنطينة · Constantine'],
+  ['alger', 'Alger', 'الجزائر العاصمة', 'Casbah faience', '#1f4c8f', '#85590a', '#0f6b4f', '#d9a21b', '#faf7ee', 'casbah', 'casbah', 'checker', 'sebka', 5, 66, 'القصبة · Alger'],
+  ['kabylie', 'Kabylie', 'القبائل', 'Beni Yenni enamel', '#1f5c3b', '#ad2d20', '#1d3f73', '#d9a21b', '#fbf8f1', 'kabyle', 'sebka', 'zigzag', 'zigzag', 5, 60, 'القبائل · Kabylie'],
+  ['mzab', 'Ghardaïa', 'غرداية', 'M’zab carpets', '#7a3f1d', '#245b6e', '#b0562a', '#c9962f', '#fbf6ea', 'mzab', 'sebka', 'tapis', 'sebka', 5, 45, 'غرداية · Ghardaïa'],
+  ['hoggar', 'Hoggar', 'الأهقار', 'Tuareg indigo', '#1a2760', '#31458a', '#a8701a', '#d9a21b', '#fbf8f1', 'sebka', 'sebka', 'checker', 'zigzag', 5, 55, 'الأهقار · Hoggar'],
+  ['qalaa', 'Qal‘a', 'قلعة بني حماد', 'Hammadid, 11th c.', '#7a2d1a', '#1f5d3a', '#5a2013', '#c58b2a', '#f9f4ea', 'qalaa', 'qalaa', 'diagonal', 'arches', 5, 50, 'قلعة بني حماد'],
+  ['aures', 'Aurès', 'الأوراس', 'Chaoui weaving', '#8e1b22', '#23211f', '#8e1b22', '#b8862b', '#faf6ee', 'mzab', 'casbah', 'zigzag', 'zigzag', 5, 35, 'الأوراس · Aurès'],
+  ['timgad', 'Timgad', 'تيمقاد', 'Roman mosaics', '#2b2623', '#8f3622', '#8f3622', '#b8862b', '#f7f0e1', 'tessera', 'casbah', 'checker', 'guilloche', 4, 40, 'تيمقاد · Timgad'],
+  ['sahara', 'Sahara', 'الصحراء', 'Red oasis of Timimoun', '#8a3b1f', '#2f5a2a', '#a8701a', '#d9a21b', '#fbf3e4', 'shems', 'shems', 'radial', 'khamsa', 5, 60, 'الصحراء · Sahara'],
+  ['khamsa', 'Khamsa', 'الخمسة', 'Protective charm', '#17406f', '#14626b', '#17406f', '#c9962f', '#fbf8f1', 'khamsa', 'khatam', 'tapis', 'khamsa', 6, 65, 'الخمسة · Khamsa'],
+  ['lale', 'Alger blooms', 'ورود الجزائر', 'Ottoman-era faience', '#1f4c8f', '#0f6b4f', '#b0392b', '#d9a21b', '#fbf9f2', 'lale', 'casbah', 'diagonal', 'lale', 5, 70, 'القصبة · Alger'],
+  ['tabzimt', 'Beni Yenni', 'بني يني', 'Silver fibula', '#1c4f4a', '#a83620', '#1e3f78', '#d9a21b', '#fbf8f1', 'tabzimt', 'sebka', 'sebkaw', 'zigzag', 5, 75, 'بني يني · Kabylie']
 ].map(([id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap]) => ({ id, n, ar, o, p, s, fn, gd, bg, t, fi, r, b, g, gl, cap }));
 
 const ALL_PRE = [...ZMASTER, ...PR];
@@ -496,6 +561,12 @@ const OPT = {
     ['qandil_noir', 'Star & lantern · Qandil'],
     ['qubba_turquoise', 'Turquoise dome · Qubba'],
     ['tlemcen_vert', 'Emerald starburst · Tlemcen'],
+    ['mechouar_zianid', 'El Mechouar 16-star · Zianid'],
+    ['qalaa_star', 'Hammadid star & cross · Qal‘a'],
+    ['boumediene_mihrab', 'Sidi Boumediene · Tlemcen'],
+    ['mustapha_pacha', 'Dar Mustapha Pacha · Casbah'],
+    ['bastion23_rais', 'Palais des Raïs · Bastion 23'],
+    ['ahmed_bey_qasr', 'Ahmed Bey octagon · Constantine'],
     ['khatam', 'Khatam star · Tlemcen'],
     ['kronfla', 'Kronfla clove · Constantine'],
     ['sebka', 'Sebka lozenge · Mansourah'],
@@ -550,9 +621,9 @@ const OPT = {
   ]]
 };
 
-/* Miniature 56x56 authentic tilework preview SVG for each of the 9 master patterns */
+/* Miniature 56x56 authentic tilework preview SVG for each of the 15 master patterns */
 function masterThumb(P) {
-  const S = 56, h = 28;
+  const S = 56;
   let body = `<rect width="${S}" height="${S}" fill="${P.bg}"/>`;
   if (P.id === 'entrelacs_rouge') {
     body += `<path d="${pts(starN(28, 28, 17, .68, 8))}" fill="${P.p}"/>`;
@@ -585,6 +656,21 @@ function masterThumb(P) {
   } else if (P.id === 'tlemcen_vert') {
     body += `<path d="${pts(starN(28, 28, 25, .56, 16))}" fill="${P.s}"/><path d="${pts(starN(28, 28, 11, .62, 16))}" fill="${P.p}"/>`;
     for (const [cx, cy] of [[8, 8], [48, 8], [8, 48], [48, 48]]) body += `<path d="${pts(starN(cx, cy, 8.5, .62, 8))}" fill="${P.gd}"/><circle cx="${cx}" cy="${cy}" r="2.4" fill="${P.p}"/>`;
+  } else if (P.id === 'mechouar_zianid') {
+    body += `<path d="${pts(polyN(28, 28, 25, 8, Math.PI / 8))}" fill="${P.p}"/><path d="${pts(starN(28, 28, 21, .68, 16))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.2"/><path d="${pts(starN(28, 28, 11, .64, 8))}" fill="${P.gd}"/><circle cx="28" cy="28" r="3.5" fill="${P.p}"/>`;
+    for (const [cx, cy] of [[6, 6], [50, 6], [6, 50], [50, 50]]) body += `<path d="${pts(starN(cx, cy, 7.5, .65, 8))}" fill="${P.fn}"/>`;
+  } else if (P.id === 'qalaa_star') {
+    body += `<path d="${tile('qalaa_star', 28, 28, 16, 0, 1)}" fill="${P.p}"/><path d="${pts(starN(28, 28, 10, .66, 8))}" fill="${P.gd}"/>`;
+    for (const [cx, cy] of [[10, 10], [46, 10], [10, 46], [46, 46]]) body += `<path d="${pts(starN(cx, cy, 10, .64, 8))}" fill="${P.s}"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="${P.bg}"/>`;
+  } else if (P.id === 'boumediene_mihrab') {
+    body += `<rect width="56" height="56" fill="${P.p}"/><path d="M0 28L28 0L56 28L28 56Z" fill="${P.s}" stroke="${P.bg}" stroke-width="2"/><path d="${pts(starN(28, 28, 16, .7, 8))}" fill="${P.gd}" stroke="${P.bg}" stroke-width="1.2"/><path d="${pts(starN(28, 28, 8, .66, 8))}" fill="${P.p}"/>`;
+  } else if (P.id === 'mustapha_pacha') {
+    body += `<path d="${tile('mustapha_pacha', 28, 28, 22, 0, 0)}" fill="${P.p}"/><path d="${pts(starN(28, 28, 15, .65, 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.4"/><circle cx="28" cy="28" r="5" fill="${P.gd}"/>`;
+    for (const [cx, cy] of [[7, 7], [49, 7], [7, 49], [49, 49]]) body += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${P.fn}" stroke="${P.bg}" stroke-width="1"/>`;
+  } else if (P.id === 'bastion23_rais') {
+    body += `<path d="${pts(starN(28, 28, 24, .52, 8))}" fill="${P.p}"/><path d="${pts(starN(28, 28, 17, .58, 8, Math.PI / 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.3"/><path d="${pts(starN(28, 28, 9, .62, 8))}" fill="${P.fn}"/><circle cx="28" cy="28" r="3" fill="${P.gd}"/>`;
+  } else if (P.id === 'ahmed_bey_qasr') {
+    body += `<rect width="56" height="56" fill="${P.p}"/><path d="${pts(polyN(28, 28, 22, 8, Math.PI / 8))}" fill="${P.s}" stroke="${P.bg}" stroke-width="1.8"/><path d="${pts(starN(28, 28, 14, .68, 8))}" fill="${P.fn}" stroke="${P.bg}" stroke-width="1.1"/><path d="${pts(starN(28, 28, 7, .64, 8))}" fill="${P.gd}"/>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" aria-hidden="true">${body}</svg>`;
 }
@@ -600,13 +686,18 @@ const TABS = {
 };
 const vals = {};
 for (const k in TABS) { vals[k] = {}; TABS[k].f.forEach(x => vals[k][x[0]] = x[2]); }
-const state = { tab: 'url', pid: '', frame: true, grid: true, relief: true, center: true, mono: '', ecc: 'H', svg: '' };
+const state = { tab: 'url', pid: '', frame: true, grid: true, relief: true, scanBoost: true, center: true, flagPos: 'center', mono: '', ecc: 'H', svg: '' };
 const KEYS = ['p', 's', 'fn', 'gd', 'bg', 't', 'fi', 'r', 'b', 'g', 'gl', 'cap'];
 const use = id => { const P = ALL_PRE.find(x => x.id == id); if (!P) return; state.pid = id; KEYS.forEach(k => state[k] = P[k]); };
 use('siniya_emeraude');
 
 const lum = h => { const n = parseInt(h.slice(1), 16); return [16, 8, 0].reduce((a, s, i) => { const v = (n >> s & 255) / 255; return a + (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4) * [.2126, .7152, .0722][i]; }, 0); };
 const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const darken = (hex, amt = .76) => {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [16, 8, 0].map(s => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * amt))).toString(16).padStart(2, '0'));
+  return '#' + c.join('');
+};
 const xe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const LG = ['en', 'fr', 'ar']; let LI = 0; const D = {};
@@ -617,6 +708,10 @@ Reset|Réinitialiser|إعادة الضبط
 Light|Clair|فاتح
 Dark|Sombre|داكن
 Scan check|Test de lecture|فحص القراءة
+Readability score|Score de lisibilité|درجة القراءة
+Enhanced QR reading|Lecture QR renforcée|تحسين قراءة QR
+Optimize for scan|Optimiser la lecture|تحسين تلقائي للقراءة
+Optimized for instant scan|Optimisé pour une lecture instantanée|تم التحسين لقراءة فورية
 QR version|Version QR|إصدار QR
 Contrast|Contraste|التباين
 Correction|Correction|التصحيح
@@ -628,9 +723,9 @@ Download PNG|Télécharger PNG|تنزيل PNG
 Download SVG|Télécharger SVG|تنزيل SVG
 Copy SVG code|Copier le code SVG|نسخ كود SVG
 What should it open?|Que doit-il ouvrir ?|ماذا يفتح الرمز؟
-Traditional Zellidje Master Patterns|Motifs maîtres du zellige traditionnel|نقوش الزليج الجزائري الأصيل
-9 authentic motifs|9 motifs authentiques|9 نقوش أصيلة
-Hand-cut geometric star rosettes, woven strapwork, and qandil tessellations faithful to traditional Algerian ceramic tilework.|Rosaces étoilées taillées à la main, entrelacs tissés et qandils fidèles au véritable zellige algérien.|وريدات نجمية مقطوعة يدوياً، توريق متشابك، وقناديل تقليدية مطابقة للزليج الجزائري الأصيل.
+Traditional Algerian Zellidje Patterns|Motifs traditionnels du zellige algérien|نقوش الزليج الجزائري الأصيل
+15 authentic motifs|15 motifs authentiques|15 نقشاً أصيلاً
+Hand-cut geometric star rosettes, woven strapwork, and historical palace tilework from Qal‘at Bani Hammad, Tlemcen, Constantine, and the Casbah of Algiers.|Rosaces étoilées taillées à la main, entrelacs et faïences historiques de la Qal‘a des Beni Hammad, Tlemcen, Constantine et la Casbah d’Alger.|وريدات نجمية مقطوعة يدوياً، توريق متشابك، وزليج قصور قلعة بني حماد وتلمسان وقسنطينة وقصبة الجزائر.
 Tilework from across Algeria|Zellige de toute l’Algérie|زخارف من كل أنحاء الجزائر
 Each style borrows its colours and geometry from one region’s craft.|Chaque style emprunte ses couleurs et sa géométrie à l’artisanat d’une région.|يستمد كل نمط ألوانه وهندسته من حِرف منطقة معينة.
 Pattern|Motif|النقش
@@ -643,6 +738,11 @@ Border frieze|Frise de bordure|إطار الزخرفة
 Sebka net|Filet sebka|شبكة السبكة
 Ceramic inlay & relief|Incrustation et relief céramique|ترصيع وبروز الخزف
 Crescent & star centre|Croissant et étoile au centre|هلال ونجمة في المركز
+Algerian flag position|Position du drapeau algérien|موضع العلم الجزائري
+Middle of QR|Milieu du QR|وسط رمز QR
+Top of QR|Haut du QR|أعلى رمز QR
+Top & Middle|Haut et milieu|أعلى ووسط الرمز
+No flag|Sans drapeau|بدون علم
 Centre letters (optional)|Lettres centrales (facultatif)|أحرف المركز (اختياري)
 Caption|Légende|التعليق
 Error correction|Correction d’erreurs|تصحيح الأخطاء
@@ -658,7 +758,7 @@ Website address|Adresse du site web|عنوان الموقع
 Message|Message|الرسالة
 Network name|Nom du réseau|اسم الشبكة
 Password|Mot de passe|كلمة المرور
-Security|الحماية|الحماية
+Security|Sécurité|الحماية
 Full name|Nom complet|الاسم الكامل
 Organisation|Organisation|المؤسسة
 Phone|Téléphone|الهاتف
@@ -691,6 +791,12 @@ Polychrome Entrelacs|Entrelacs polychromes|تداخل الألوان
 Monochrome Qandil|Qandil noir et blanc|قنديل أبيض وأسود
 Turquoise Qubba|Qubba turquoise|قبة فيروزية
 Tlemcen Starburst|Étoile de Tlemcen|شمس تلمسان
+El Mechouar Palace|Palais El Mechouar|قصر المشور · تلمسان
+Qal‘at Bani Hammad|Qal‘at Bani Hammad|قلعة بني حماد
+Sidi Boumediene|Sidi Boumediene|سيدي بومدين · تلمسان
+Dar Mustapha Pacha|Dar Mustapha Pacha|دار مصطفى باشا · القصبة
+Palais des Raïs|Palais des Raïs|قصر الرياس · حصن 23
+Palais Ahmed Bey|Palais d’Ahmed Bey|قصر أحمد باي · قسنطينة
 Woven ivory ribbons & 8-star|Rubans ivoire tissés et étoile 8|أشرطة عاجية ونجمة ثمانية
 16-point teal & navy rosette|Rosace 16 branches turquoise et marine|وردة 16 شعاعاً بالزمردي والكحلي
 Cobalt, obsidian & gold fretwork|Cobalt, obsidienne et filigrane or|أزرق ملكي وأسود وزخرف ذهبي
@@ -700,6 +806,12 @@ Emerald, burgundy & gold weave|Tressage émeraude, bordeaux et or|تشابك ا�
 Classic black stars & lanterns|Étoiles et lanternes noir et blanc|نجوم وقناديل تقليدية بالأسود والأبيض
 Domed teal, navy & bronze rings|Coupole turquoise, marine et bronze|حلقات فيروزية وبرونزية متحدة المركز
 Emerald, pine & olive 16-star|Étoile 16 branches émeraude et olive|شمس تلمسان بالزمردي والزيتوني
+Zianid royal cobalt & emerald|Cobalt et émeraude zianides|زليج زياني بالأزرق الملكي والزمردي
+11th c. Hammadid star & cross|Étoile et croix hammadides (XIᵉ s.)|نجمة وصليب حمادي من القرن 11
+1339 mosque lapis & amber mosaic|Mosaïque lapis et ambre (1339)|فسيفساء لازوردية وعنبرية (1339م)
+Casbah Algiers blue & floral faience|Bleu d’Alger et faïence florale|أزرق الجزائر وخزف القصبة المزهر
+Algiers Regency compass & sea tiles|Étoile marine du Bastion 23|زليج بحري من العهد العثماني
+Constantine Prussian blue & carmine|Bleu de Prusse et carmin constantinois|أزرق قسنطيني وعنابي وذهبي
 Crimson strapwork · Entrelacs|Entrelacs carmin|توريق أحمر متشابك
 16-point Siniya · Teal & Navy|Siniya 16 branches · Émeraude|صينية 16 شعاعاً · زمردي
 Royal cobalt rosette · Qasr|Rosace royale · Qasr|وردة القصر الملكي
@@ -709,6 +821,12 @@ Polychrome weave · Entrelacs|Entrelacs polychromes|تشابك متعدد الأ
 Star & lantern · Qandil|Étoile et lanterne · Qandil|نجمة وقنديل
 Turquoise dome · Qubba|Coupole turquoise · Qubba|قبة فيروزية
 Emerald starburst · Tlemcen|Étoile émeraude · Tlemcen|شمس تلمسان الزمردية
+El Mechouar 16-star · Zianid|Étoile El Mechouar · Zianide|نجمة قصر المشور · الزياني
+Hammadid star & cross · Qal‘a|Étoile et croix · Qal‘a|نجمة قلعة بني حماد
+Sidi Boumediene · Tlemcen|Sidi Boumediene · Tlemcen|زليج سيدي بومدين · تلمسان
+Dar Mustapha Pacha · Casbah|Dar Mustapha Pacha · Casbah|خزف دار مصطفى باشا · القصبة
+Palais des Raïs · Bastion 23|Palais des Raïs · Bastion 23|نجمة قصر الرياس · حصن 23
+Ahmed Bey octagon · Constantine|Octogone Ahmed Bey · Constantine|مثمن قصر أحمد باي · قسنطينة
 16-point Siniya|Siniya 16 branches|صينية 16 شعاعاً
 Woven Entrelacs|Entrelacs tissés|توريق متشابك
 Royal Qasr|Qasr royal|القصر الملكي
@@ -765,8 +883,8 @@ M’zab carpets|Tapis du M’zab|زرابي مزاب
 Tuareg indigo|Indigo touareg|نيلة الطوارق
 Hammadid, 11th c.|Hammadide, XIᵉ s.|حمادي، القرن 11
 Chaoui weaving|Tissage chaoui|النسيج الشاوي
-© 2026 Boukelia Abdelbasset. All rights reserved.|© 2026 Boukelia Abdelbasset. Tous droits réservés.|© 2026 Boukelia Abdelbasset — جميع الحقوق محفوظة
-Designed and developed by Boukelia Abdelbasset|Conçu et développé par Boukelia Abdelbasset|تصميم وتطوير Boukelia Abdelbasset
+© 2026 Boukelia Abdelbasset. All rights reserved.|© 2026 Boukelia Abdelbasset. Tous droits réservés.|© 2026 بوقليع عبد الباسط — جميع الحقوق محفوظة
+Designed and developed by Boukelia Abdelbasset|Conçu et développé par Boukelia Abdelbasset|تصميم وتطوير بوقليع عبد الباسط
 QR encoder adapted from Project Nayuki (MIT licence).|Encodeur QR adapté de Project Nayuki (licence MIT).|مشفّر QR مقتبس من Project Nayuki (رخصة MIT).
 Hand of Fatima · Khamsa|Main de Fatima · Khamsa|يد فاطمة · الخمسة
 Fibula (tabzimt) · Beni Yenni|Fibule (tabzimt) · Beni Yenni|فيبولا (تابزيمت) · بني يني
@@ -789,7 +907,6 @@ Red oasis of Timimoun|Oasis rouge de Timimoun|الواحة الحمراء تيم
 Protective charm|Talisman protecteur|تميمة الحماية
 Ottoman-era faience|Faïence de l’époque ottomane|خزف العهد العثماني
 Silver fibula|Fibule en argent|فيبولا فضية`.split('\n').forEach(l => { const a = l.split('|'); if (a[0]) D[a[0]] = [a[1], a[2]]; });
-D['Security'] = ['Sécurité', 'الحماية'];
 const T = s => LI && D[s] ? D[s][LI - 1] : s, orig = new WeakMap();
 function tr(root = document.body) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -805,13 +922,13 @@ function setLang(l) {
   h.lang = l; h.dir = l == 'ar' ? 'rtl' : 'ltr';
   tr();
   document.title = T('Zellidje QR · Algerian tilework QR codes');
-  document.querySelectorAll('#lang .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v == l));
+  document.querySelectorAll('#lang .pbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v == l));
   try { localStorage.setItem('zq-lang', l); } catch (e) {}
   draw();
 }
 function setTheme(t, save) {
   document.documentElement.dataset.theme = t;
-  document.querySelectorAll('#thm .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v == t));
+  document.querySelectorAll('#thm .pbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v == t));
   if (save) try { localStorage.setItem('zq-theme', t); } catch (e) {}
 }
 
@@ -829,48 +946,57 @@ const prim = (r, c, n) => {
   }
 };
 
-/* Authentic multi-layered Zellidje corner finder preserving strict 1:1:3:1:1 QR scanner ratio */
+/* Authentic multi-layered Zellidje corner finder preserving strict 1:1:3:1:1 ISO QR scanner ratio */
 const finder = (ox, oy, c) => {
   const o = c * 7, cx = ox + o / 2, cy = oy + o / 2;
   const rxMap = {
-    siniya_emeraude: .9, entrelacs_rouge: .75, qasr_azur: .95, rosace_solaire: 1.5,
-    najma_miel: .9, qandil_noir: .55, qubba_turquoise: 1.65,
-    khatam: 1.1, kronfla: .85, casbah: 1.7, qalaa: 2.3, sebka: .4
+    siniya_emeraude: .9, entrelacs_rouge: .75, qasr_azur: .95, rosace_solaire: 1.4,
+    najma_miel: .9, qandil_noir: .55, qubba_turquoise: 1.5,
+    khatam: 1.1, kronfla: .85, casbah: 1.5, qalaa: 2.0, sebka: .4
   };
-  const rx = (rxMap[state.fi] ?? 1) * c;
+  const rx = (state.scanBoost ? Math.min(1.1, rxMap[state.fi] ?? 1) : (rxMap[state.fi] ?? 1)) * c;
   let core = '';
   if (state.fi === 'siniya_emeraude' || state.fi === 'tlemcen_vert') {
-    core = `<path d="${pts(starN(cx, cy, 1.62 * c, .64, 16))}" fill="${state.fn}"/>`
-      + `<path d="${pts(starN(cx, cy, .96 * c, .68, 16))}" fill="${state.s}" stroke="${state.bg}" stroke-width="${f(.13 * c)}"/>`
-      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.34 * c)}" fill="${state.gd}"/>`;
+    core = `<path d="${pts(starN(cx, cy, 1.62 * c, .68, 16))}" fill="${state.fn}"/>`
+      + `<path d="${pts(starN(cx, cy, .92 * c, .70, 16))}" fill="${state.s}" stroke="${state.bg}" stroke-width="${f(.11 * c)}"/>`
+      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.30 * c)}" fill="${state.gd}"/>`;
   } else if (state.fi === 'entrelacs_rouge' || state.fi === 'entrelacs_poly') {
-    core = `<path d="${pts(starN(cx, cy, 1.58 * c, .72, 8))}" fill="${state.fn}"/>`
-      + `<path d="${pts(polyN(cx, cy, 1.15 * c, 8, Math.PI / 8))}" fill="none" stroke="${state.bg}" stroke-width="${f(.22 * c)}"/>`
-      + `<path d="${pts(starN(cx, cy, .78 * c, .66, 8, Math.PI / 8))}" fill="${state.s}"/>`
-      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.32 * c)}" fill="${state.gd}"/>`;
+    core = `<path d="${pts(starN(cx, cy, 1.58 * c, .74, 8))}" fill="${state.fn}"/>`
+      + `<path d="${pts(polyN(cx, cy, 1.12 * c, 8, Math.PI / 8))}" fill="none" stroke="${state.bg}" stroke-width="${f(.18 * c)}"/>`
+      + `<path d="${pts(starN(cx, cy, .78 * c, .68, 8, Math.PI / 8))}" fill="${state.s}"/>`
+      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.28 * c)}" fill="${state.gd}"/>`;
   } else if (state.fi === 'qasr_azur') {
-    core = `<path d="${pts(starN(cx, cy, 1.6 * c, .74, 8))}" fill="${state.p}"/>`
-      + `<path d="${pts(starN(cx, cy, 1.18 * c, .68, 8, Math.PI / 8))}" fill="${state.fn}" stroke="${state.bg}" stroke-width="${f(.15 * c)}"/>`
-      + `<path d="${pts(starN(cx, cy, .62 * c, .62, 8))}" fill="${state.gd}"/>`;
+    core = `<path d="${pts(starN(cx, cy, 1.6 * c, .76, 8))}" fill="${state.p}"/>`
+      + `<path d="${pts(starN(cx, cy, 1.15 * c, .70, 8, Math.PI / 8))}" fill="${state.fn}" stroke="${state.bg}" stroke-width="${f(.13 * c)}"/>`
+      + `<path d="${pts(starN(cx, cy, .58 * c, .64, 8))}" fill="${state.gd}"/>`;
   } else if (state.fi === 'rosace_solaire' || state.fi === 'qubba_turquoise') {
     core = `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(1.52 * c)}" fill="${state.fn}"/>`
-      + `<path d="${pts(starN(cx, cy, 1.38 * c, .78, 16))}" fill="${state.s}" stroke="${state.bg}" stroke-width="${f(.14 * c)}"/>`
-      + `<path d="${pts(starN(cx, cy, .76 * c, .66, 12))}" fill="${state.p}" stroke="${state.bg}" stroke-width="${f(.11 * c)}"/>`
-      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.34 * c)}" fill="${state.gd}"/>`;
+      + `<path d="${pts(starN(cx, cy, 1.36 * c, .80, 16))}" fill="${state.s}" stroke="${state.bg}" stroke-width="${f(.12 * c)}"/>`
+      + `<path d="${pts(starN(cx, cy, .76 * c, .68, 12))}" fill="${state.p}" stroke="${state.bg}" stroke-width="${f(.09 * c)}"/>`
+      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.30 * c)}" fill="${state.gd}"/>`;
   } else if (state.fi === 'najma_miel') {
-    core = `<path d="${pts(starN(cx, cy, 1.65 * c, .56, 12))}" fill="${state.fn}"/>`
-      + `<path d="${pts(starN(cx, cy, .74 * c, .62, 12))}" fill="${state.gd}" stroke="${state.bg}" stroke-width="${f(.1 * c)}"/>`;
+    core = `<path d="${pts(starN(cx, cy, 1.64 * c, .60, 12))}" fill="${state.fn}"/>`
+      + `<path d="${pts(starN(cx, cy, .68 * c, .64, 12))}" fill="${state.gd}" stroke="${state.bg}" stroke-width="${f(.09 * c)}"/>`;
   } else if (state.fi === 'qandil_noir') {
-    core = `<path d="${pts(starN(cx, cy, 1.6 * c, .68, 8))}" fill="${state.fn}"/>`
-      + `<path d="${pts(polyN(cx, cy, .75 * c, 8, Math.PI / 8))}" fill="none" stroke="${state.bg}" stroke-width="${f(.16 * c)}"/>`
-      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.26 * c)}" fill="${state.bg}"/>`;
+    core = `<path d="${pts(starN(cx, cy, 1.6 * c, .72, 8))}" fill="${state.fn}"/>`
+      + `<path d="${pts(polyN(cx, cy, .72 * c, 8, Math.PI / 8))}" fill="none" stroke="${state.bg}" stroke-width="${f(.14 * c)}"/>`
+      + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.22 * c)}" fill="${state.bg}"/>`;
   } else {
-    core = `<path d="${tile(state.fi, cx, cy, 1.5 * c)}" fill="${state.fn}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.4 * c)}" fill="${state.gd}"/>`;
+    core = `<path d="${tile(state.fi, cx, cy, 1.5 * c)}" fill="${state.fn}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.36 * c)}" fill="${state.gd}"/>`;
   }
   const miter = state.relief
-    ? `<rect x="${f(ox + .45 * c)}" y="${f(oy + .45 * c)}" width="${f(o - .9 * c)}" height="${f(o - .9 * c)}" rx="${f(rx * .82)}" fill="none" stroke="${state.gd}" stroke-opacity=".55" stroke-width="${f(.11 * c)}"/>`
+    ? `<rect x="${f(ox + .45 * c)}" y="${f(oy + .45 * c)}" width="${f(o - .9 * c)}" height="${f(o - .9 * c)}" rx="${f(rx * .82)}" fill="none" stroke="${state.gd}" stroke-opacity=".5" stroke-width="${f(.10 * c)}"/>`
     : '';
   return `<rect x="${f(ox)}" y="${f(oy)}" width="${f(o)}" height="${f(o)}" rx="${f(rx)}" fill="${state.p}"/>${miter}<rect x="${f(ox + c)}" y="${f(oy + c)}" width="${f(5 * c)}" height="${f(5 * c)}" rx="${f(rx * .6)}" fill="${state.bg}"/>${core}`;
+};
+
+/* Crisp ISO-compliant Zellidje 5x5 Alignment Pattern for fast skew correction on Version 2+ QR codes */
+const alignTile = (ox, oy, cxIdx, cyIdx, c) => {
+  const x = ox + (cxIdx - 2) * c, y = oy + (cyIdx - 2) * c, cx = ox + (cxIdx + .5) * c, cy = oy + (cyIdx + .5) * c;
+  return `<rect x="${f(x)}" y="${f(y)}" width="${f(5 * c)}" height="${f(5 * c)}" rx="${f(.65 * c)}" fill="${state.p}"/>`
+    + `<rect x="${f(x + c)}" y="${f(y + c)}" width="${f(3 * c)}" height="${f(3 * c)}" rx="${f(.35 * c)}" fill="${state.bg}"/>`
+    + `<path d="${pts(starN(cx, cy, .58 * c, .78, 8))}" fill="${state.fn}"/>`
+    + (state.relief ? `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(.16 * c)}" fill="${state.gd}"/>` : '');
 };
 
 /* Authentic Zellidje Border Friezes */
@@ -892,9 +1018,9 @@ function strapFrieze(W, H, m) {
     let p = '';
     for (let i = 0; i < n; i++) {
       const cx = i * step + step / 2;
-      p += `<path d="${pts(starN(cx, 0, 10.5, .68, 8))}" fill="${i % 2 ? state.s : state.p}"/>`;
+      p += `<path d="${pts(starN(cx, 0, 11.2, .68, 8))}" fill="${i % 2 ? state.s : state.p}"/>`;
       p += `<path d="M${cx - 12} -9L${cx + 12} 9M${cx + 12} -9L${cx - 12} 9" stroke="${state.bg}" stroke-width="3.2" stroke-linecap="round"/>`;
-      p += `<circle cx="${cx}" cy="0" r="2.2" fill="${state.gd}"/>`;
+      p += `<circle cx="${cx}" cy="0" r="2.3" fill="${state.gd}"/>`;
     }
     return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot})">${p}</g>`;
   };
@@ -932,39 +1058,58 @@ function frieze(W, H, t) {
   }
   const cStar = (state.b === 'siniya' || state.b === 'rosace') ? 16 : 8;
   for (const [x, y] of [[mb, mb], [W - mb, mb], [mb, H - mb], [W - mb, H - mb]]) {
-    o += `<path d="${pts(starN(x, y, 13, .66, cStar))}" fill="${state.fn}"/><circle cx="${f(x)}" cy="${f(y)}" r="4.6" fill="${state.bg}"/><circle cx="${f(x)}" cy="${f(y)}" r="2.8" fill="${state.gd}"/>`;
+    o += `<path d="${pts(starN(x, y, 13.5, .66, cStar))}" fill="${state.fn}"/><circle cx="${f(x)}" cy="${f(y)}" r="4.6" fill="${state.bg}"/><circle cx="${f(x)}" cy="${f(y)}" r="2.8" fill="${state.gd}"/>`;
   }
   return o;
 }
 
-/* Authentic 16-point Zellidje Rosette Center Medallion */
-function emblem(cx, cy, e) {
-  const mid = state.mono.trim()
-    ? `<text x="${f(cx)}" y="${f(cy + e * .3)}" text-anchor="middle" font-family="Reem Kufi,Amiri,serif" font-weight="700" font-size="${f(e * .88)}" fill="${state.bg}">${xe(state.mono.trim())}</text>`
-    : `<circle cx="${f(cx - .06 * e)}" cy="${f(cy)}" r="${f(.52 * e)}" fill="${state.bg}"/><circle cx="${f(cx + .08 * e)}" cy="${f(cy)}" r="${f(.43 * e)}" fill="${state.p}"/><path d="${pts(star(cx + .22 * e, cy, .25 * e, .42))}" fill="${state.bg}"/>`;
-  return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(e * 1.03)}" fill="${state.bg}"/>`
-    + `<path d="${pts(starN(cx, cy, e * .98, .82, 16))}" fill="${state.gd}"/>`
-    + `<path d="${pts(starN(cx, cy, e * .86, .88, 16))}" fill="${state.p}" stroke="${state.bg}" stroke-width="${f(e * .04)}"/>`
-    + mid;
+/* Exact official Flag of Algeria crescent path & 5-pointed star */
+function dzCrescentPath(cx, cy, H) {
+  const R = H * .25, r = H * .20, hx = H * .1806, hy = H * .1728;
+  return `M${f(cx + hx)} ${f(cy - hy)}A${f(R)} ${f(R)} 0 1 0 ${f(cx + hx)} ${f(cy + hy)}A${f(r)} ${f(r)} 0 1 1 ${f(cx + hx)} ${f(cy - hy)}Z`;
+}
+function dzStarPath(cx, cy, H) {
+  return pts(starN(cx + H * .145, cy, H * .125, .382, 5, Math.PI));
+}
+function dzFlagRect(cx, cy, w, h, clipId) {
+  const x = cx - w / 2, y = cy - h / 2, rx = Math.max(3, h * .12);
+  return `<clipPath id="${clipId}"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(rx)}"/></clipPath>`
+    + `<g clip-path="url(#${clipId})">`
+    + `<rect x="${f(x)}" y="${f(y)}" width="${f(w / 2)}" height="${f(h)}" fill="#006233"/>`
+    + `<rect x="${f(cx)}" y="${f(y)}" width="${f(w / 2)}" height="${f(h)}" fill="#ffffff"/>`
+    + `<path d="${dzCrescentPath(cx, cy, h)}" fill="#d21034"/>`
+    + `<path d="${dzStarPath(cx, cy, h)}" fill="#d21034"/>`
+    + `</g>`
+    + `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(rx)}" fill="none" stroke="${state.gd}" stroke-width="2.2"/>`;
 }
 
-/* Background plaster tessellation net tailored to the chosen Zellidje style */
+/* Authentic 16-point Zellidje Rosette Center Medallion with REAL Flag of Algeria (or optional monogram) */
+function emblem(cx, cy, e) {
+  if (state.mono.trim()) {
+    return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(e * 1.03)}" fill="${state.bg}"/>`
+      + `<path d="${pts(starN(cx, cy, e * .98, .82, 16))}" fill="${state.gd}"/>`
+      + `<path d="${pts(starN(cx, cy, e * .86, .88, 16))}" fill="${state.p}" stroke="${state.bg}" stroke-width="${f(e * .04)}"/>`
+      + `<text x="${f(cx)}" y="${f(cy + e * .3)}" text-anchor="middle" font-family="Reem Kufi,Amiri,serif" font-weight="700" font-size="${f(e * .88)}" fill="${state.bg}">${xe(state.mono.trim())}</text>`;
+  }
+  const rIn = e * .82, fH = rIn * 2.02;
+  return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(e * 1.04)}" fill="${state.bg}"/>`
+    + `<path d="${pts(starN(cx, cy, e * .99, .82, 16))}" fill="${state.gd}"/>`
+    + `<clipPath id="dzc"><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rIn)}"/></clipPath>`
+    + `<g clip-path="url(#dzc)">`
+    + `<rect x="${f(cx - rIn)}" y="${f(cy - rIn)}" width="${f(rIn)}" height="${f(rIn * 2)}" fill="#006233"/>`
+    + `<rect x="${f(cx)}" y="${f(cy - rIn)}" width="${f(rIn)}" height="${f(rIn * 2)}" fill="#ffffff"/>`
+    + `<path d="${dzCrescentPath(cx, cy, fH)}" fill="#d21034"/>`
+    + `<path d="${dzStarPath(cx, cy, fH)}" fill="#d21034"/>`
+    + `</g>`
+    + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(rIn)}" fill="none" stroke="${state.bg}" stroke-width="${f(e * .045)}"/>`;
+}
+
+/* Background plaster tessellation net strictly clipped inside QR matrix (protects ISO quiet zone) */
 function plasterNet(ox, oy, qp, c) {
   let g = '';
-  if (state.t === 'entrelacs_rouge' || state.t === 'entrelacs_poly') {
-    for (let d = -qp; d <= 2 * qp; d += 3 * c) {
-      if (d <= qp) {
-        const a = Math.max(0, -d), b = Math.max(0, d), e = Math.min(qp, qp - d), q2 = Math.min(qp, qp + d);
-        g += `M${f(ox + b)} ${f(oy + a)}L${f(ox + q2)} ${f(oy + e)}`;
-      }
-      if (d >= 0) {
-        const s2 = Math.min(d, qp), u2 = Math.max(0, d - qp);
-        g += `M${f(ox + s2)} ${f(oy + u2)}L${f(ox + u2)} ${f(oy + s2)}`;
-      }
-    }
-    return `<path d="${g}" stroke="${state.p}" stroke-opacity=".14" stroke-width="1.5" fill="none"/>`;
-  }
-  for (let d = -qp; d <= 2 * qp; d += 4 * c) {
+  const step = (state.t === 'entrelacs_rouge' || state.t === 'entrelacs_poly') ? 3 * c : 4 * c;
+  const op = state.scanBoost ? '.09' : '.13';
+  for (let d = -qp; d <= 2 * qp; d += step) {
     if (d <= qp) {
       const a = Math.max(0, -d), b = Math.max(0, d), e = Math.min(qp, qp - d), q2 = Math.min(qp, qp + d);
       g += `M${f(ox + b)} ${f(oy + a)}L${f(ox + q2)} ${f(oy + e)}`;
@@ -974,48 +1119,84 @@ function plasterNet(ox, oy, qp, c) {
       g += `M${f(ox + s2)} ${f(oy + u2)}L${f(ox + u2)} ${f(oy + s2)}`;
     }
   }
-  return `<path d="${g}" stroke="${state.p}" stroke-opacity=".13" stroke-width="1" fill="none"/>`;
+  return `<path d="${g}" stroke="${state.p}" stroke-opacity="${op}" stroke-width="1.1" fill="none"/>`;
 }
 
 function build() {
   const pay = TABS[state.tab].b(vals[state.tab]), qr = QRCore.encodeText(pay, state.ecc), n = qr.size;
-  const qp = 480, c = qp / n, qz = Math.max(32, Math.round(c * 3.2)), ft = state.frame ? 44 : 0;
-  const cap = state.cap.trim(), ch = cap ? 46 : 0, W = qp + 2 * qz + 2 * ft, H = W + ch, ox = ft + qz, oy = ox;
-  const h = c / 2 - c * state.g / 100, m = (n - 1) / 2, cl = state.center ? Math.max(2.2, Math.min(3.4, n * .115)) : 0;
-  const isDataDark = (r, q) => r >= 0 && q >= 0 && r < n && q < n && qr.modules[r][q] && !((r < 7 && q < 7) || (r < 7 && q >= n - 7) || (r >= n - 7 && q < 7) || (cl && Math.abs(r - m) < cl && Math.abs(q - m) < cl));
-  let A = '', B = '', G = '', WI = '', RB = '', BR = '';
+  const qp = 480, c = qp / n;
+  /* Strict ISO 4-module quiet zone when Enhanced QR Reading is active */
+  const qz = Math.max(state.scanBoost ? 42 : 32, Math.round(c * (state.scanBoost ? 4.0 : 3.2)));
+  const showCenter = state.center && (state.mono.trim() || state.flagPos === 'center' || state.flagPos === 'both');
+  const showTopFlag = state.flagPos === 'top' || state.flagPos === 'both';
+  const ft = state.frame ? 44 : 0, topH = showTopFlag ? 58 : 0, cap = state.cap.trim(), ch = cap ? 46 : 0;
+  const W = qp + 2 * qz + 2 * ft, H = W + topH + ch, ox = ft + qz, oy = ft + topH + qz;
+  const effGrout = state.scanBoost ? Math.min(state.g, 7) : state.g;
+  const h = c / 2 - c * effGrout / 100, m = (n - 1) / 2;
+  const cl = showCenter ? Math.max(2.1, Math.min(state.scanBoost ? 3.05 : 3.4, n * (state.scanBoost ? .105 : .115))) : 0;
+
+  const inAlign = (r, q) => state.scanBoost && qr.alignCenters.some(([ax, ay]) => Math.abs(q - ax) <= 2 && Math.abs(r - ay) <= 2);
+  const inFinder = (r, q) => (r < 7 && q < 7) || (r < 7 && q >= n - 7) || (r >= n - 7 && q < 7);
+  const inCenter = (r, q) => cl && Math.abs(r - m) < cl && Math.abs(q - m) < cl;
+  const isDataDark = (r, q) => r >= 0 && q >= 0 && r < n && q < n && qr.modules[r][q] && !inFinder(r, q) && !inAlign(r, q) && !inCenter(r, q);
+
+  let A = '', B = '', FN = '', G = '', WI = '', RB = '', BR = '', LINK = '';
   for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) {
     if (!isDataDark(r, q)) continue;
     const cx = ox + (q + .5) * c, cy = oy + (r + .5) * c;
+    /* Enhanced QR Reading renders timing/format/version function modules as full crisp ceramic octagons */
+    if (state.scanBoost && qr.isFunction[r][q]) {
+      FN += pts(polyN(cx, cy, c * .52, 8, Math.PI / 8));
+      continue;
+    }
     const d = tile(state.t, cx, cy, h, r, q);
     if (prim(r, q, n)) A += d; else B += d;
+    if (state.scanBoost) {
+      /* Subtle orthogonal dark ceramic mortar join between adjacent dark tiles boosts scanner binarization */
+      if (isDataDark(r, q + 1) && !qr.isFunction[r][q + 1]) LINK += `M${f(cx)} ${f(cy)}L${f(cx + c)} ${f(cy)}`;
+      if (isDataDark(r + 1, q) && !qr.isFunction[r + 1][q]) LINK += `M${f(cx)} ${f(cy)}L${f(cx)} ${f(cy + c)}`;
+    }
     if (state.relief) {
       const inl = tileInlay(state.t, cx, cy, h, r, q);
       G += inl.gold; WI += inl.white; RB += inl.ribbon;
       if (isDataDark(r, q + 1) && isDataDark(r + 1, q) && isDataDark(r + 1, q + 1)) {
         const jx = ox + (q + 1) * c, jy = oy + (r + 1) * c;
-        BR += pts(starN(jx, jy, h * .72, .62, 8, Math.PI / 8));
-        G += pts(starN(jx, jy, h * .34, .65, 8, -Math.PI / 2));
+        BR += pts(starN(jx, jy, h * .70, .64, 8, Math.PI / 8));
+        G += pts(starN(jx, jy, h * .30, .65, 8, -Math.PI / 2));
       }
     }
   }
   const net = state.grid ? plasterNet(ox, oy, qp, c) : '';
-  const ribLayer = RB ? `<path d="${RB}" fill="none" stroke="${state.bg}" stroke-width="${f(Math.max(1.1, h * .19))}" stroke-opacity=".86" stroke-linecap="round"/>` : '';
-  const whiteLayer = WI ? `<path d="${WI}" fill="none" stroke="${state.bg}" stroke-width="${f(Math.max(.85, h * .13))}" stroke-opacity=".84"/>` : '';
-  const bridgeLayer = BR ? `<path d="${BR}" fill="${state.p}" stroke="${state.bg}" stroke-width="${f(Math.max(.8, h * .11))}"/>` : '';
-  const goldLayer = G ? `<path d="${G}" fill="${state.gd}" fill-opacity=".94"/>` : '';
+  const linkLayer = LINK ? `<path d="${LINK}" stroke="${state.p}" stroke-width="${f(c * .24)}" stroke-opacity=".42" fill="none" stroke-linecap="round"/>` : '';
+  const fnLayer = FN ? `<path d="${FN}" fill="${state.p}"/>` : '';
+  const alignLayer = state.scanBoost ? qr.alignCenters.map(([ax, ay]) => alignTile(ox, oy, ax, ay, c)).join('') : '';
+  const ribLayer = RB ? `<path d="${RB}" fill="none" stroke="${state.bg}" stroke-width="${f(Math.max(1.0, h * (state.scanBoost ? .15 : .19)))}" stroke-opacity=".84" stroke-linecap="round"/>` : '';
+  const whiteLayer = WI ? `<path d="${WI}" fill="none" stroke="${state.bg}" stroke-width="${f(Math.max(.8, h * (state.scanBoost ? .11 : .13)))}" stroke-opacity=".82"/>` : '';
+  const bridgeLayer = BR ? `<path d="${BR}" fill="${state.p}" stroke="${state.bg}" stroke-width="${f(Math.max(.75, h * .10))}"/>` : '';
+  const goldLayer = G ? `<path d="${G}" fill="${state.gd}" fill-opacity=".92"/>` : '';
 
-  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="QR code in Algerian tilework"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="${ox}" y1="${oy}" x2="${ox + qp}" y2="${oy + qp}"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".48" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient></defs>`
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="QR code in Algerian tilework"><defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="${ox}" y1="${oy}" x2="${ox + qp}" y2="${oy + qp}"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".48" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs>`
     + (state.frame ? frieze(W, H, ft) : `<rect width="${W}" height="${H}" rx="20" fill="${state.bg}"/>`)
-    + net
+    + net + linkLayer
     + `<path d="${A}" fill="${state.p}"/><path d="${B}" fill="${state.s}"/>`
-    + bridgeLayer + ribLayer + whiteLayer + goldLayer
-    + `<path d="${A + B}" fill="url(#gl)" opacity="${f(state.gl / 100 * .52)}"/>`
+    + fnLayer + bridgeLayer + ribLayer + whiteLayer + goldLayer
+    + `<path d="${A + B}" fill="url(#gl)" opacity="${f(state.gl / 100 * .48)}"/>`
+    + alignLayer
     + finder(ox, oy, c) + finder(ox + (n - 7) * c, oy, c) + finder(ox, oy + (n - 7) * c, c)
-    + (state.center ? emblem(ox + qp / 2, oy + qp / 2, cl * c * .92) : '')
+    + (showTopFlag ? dzFlagRect(W / 2, ft + topH / 2 + 4, 72, 48, 'dzt') : '')
+    + (showCenter ? emblem(ox + qp / 2, oy + qp / 2, cl * c * .92) : '')
     + (cap ? `<text x="${W / 2}" y="${H - ft - 15}" text-anchor="middle" font-family="Amiri,Reem Kufi,serif" font-weight="700" font-size="23" fill="${state.p}">${xe(cap)}</text>` : '')
     + '</svg>';
   return { s, qr, W, H };
+}
+
+function computeReadability(k, warn) {
+  let score = 40;
+  score += Math.min(34, Math.max(0, (k - 2.0) * 6.8));
+  if (state.scanBoost) score += 16;
+  score += Math.max(0, 10 - state.g * .6);
+  if (warn) score -= 24;
+  return Math.max(15, Math.min(99, Math.round(score)));
 }
 
 function draw() {
@@ -1024,15 +1205,31 @@ function draw() {
   state.svg = R.s;
   $('stage').innerHTML = R.s;
   const k = Math.min(cr(state.p, state.bg), cr(state.s, state.bg)), warn = state.center && 'LM'.includes(state.ecc);
+  const sc = computeReadability(k, warn);
   $('sv').textContent = `V${R.qr.version} · ${R.qr.size}×${R.qr.size}`;
   $('sc').textContent = k.toFixed(1) + ' : 1';
   $('se').textContent = T('Level') + ' ' + R.qr.ecl;
   $('bytes').textContent = R.qr.byteLength + ' ' + T('bytes');
+  $('sscore').textContent = sc + '%';
+  const bar = $('sbar');
+  bar.style.width = sc + '%';
+  bar.style.background = sc >= 85 ? 'var(--on)' : sc >= 65 ? '#1b6ca8' : '#b8720a';
   const b = $('badge');
   if (k < 3.5 || warn) { b.className = 'low'; b.textContent = k < 3.5 ? 'Low contrast' : 'Use correction Q or H'; }
-  else if (k >= 5.5) { b.className = 'ok'; b.textContent = 'Scans easily'; }
+  else if (k >= 5.5 && sc >= 85) { b.className = 'ok'; b.textContent = 'Scans easily'; }
   else { b.className = 'mid'; b.textContent = 'Should scan well'; }
   b.textContent = T(b.textContent);
+}
+
+function optimizeScan() {
+  state.scanBoost = true;
+  if (state.center && 'LM'.includes(state.ecc)) state.ecc = 'H';
+  if (state.g > 4) state.g = 3;
+  let guard = 0;
+  while (cr(state.p, state.bg) < 6.0 && guard++ < 5) state.p = darken(state.p, .82);
+  guard = 0;
+  while (cr(state.s, state.bg) < 6.0 && guard++ < 5) state.s = darken(state.s, .82);
+  sync(); draw(); toast('Optimized for instant scan');
 }
 
 function fields() {
@@ -1051,7 +1248,9 @@ function sync() {
   $('frame').checked = state.frame;
   $('grid').checked = state.grid;
   $('relief').checked = state.relief;
+  $('scanBoost').checked = state.scanBoost;
   $('center').checked = state.center;
+  $('flagPos').value = state.flagPos;
   $('cap').value = state.cap;
   $('mono').value = state.mono;
   $('ecc').value = state.ecc;
@@ -1061,9 +1260,7 @@ const toast = m => { const t = $('toast'); t.textContent = T(m); t.classList.add
 const lattice = (col, op) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"><path d="${pts(star(28, 28, 22))}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="1.2"/></svg>`)}")`;
 
 function copyText(txt) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    return navigator.clipboard.writeText(txt);
-  }
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt);
   return new Promise((res, rej) => {
     try {
       const ta = document.createElement('textarea');
@@ -1077,7 +1274,8 @@ function copyText(txt) {
 }
 
 function init() {
-  $('mk').setAttribute('d', pts(star(34, 24, 5.5, .42)));
+  $('mkc').setAttribute('d', dzCrescentPath(27, 19, 36));
+  $('mk').setAttribute('d', dzStarPath(27, 19, 36));
   document.body.style.backgroundImage = lattice('#6f9a7a', .16);
   $('stage').style.backgroundImage = lattice('#c9a24a', .2);
   $('tabs').innerHTML = Object.keys(TABS).map(k => `<button type="button" class="chip" data-v="${k}">${TABS[k].n}</button>`).join('');
@@ -1095,11 +1293,13 @@ function init() {
   $('cols').oninput = e => { state[e.target.dataset.c] = e.target.value; state.pid = ''; sync(); draw(); };
   $('g').oninput = e => { state.g = +e.target.value; sync(); draw(); };
   $('gl').oninput = e => { state.gl = +e.target.value; sync(); draw(); };
-  ['frame', 'grid', 'relief', 'center'].forEach(k => $(k).onchange = e => { state[k] = e.target.checked; draw(); });
+  ['frame', 'grid', 'relief', 'scanBoost', 'center'].forEach(k => $(k).onchange = e => { state[k] = e.target.checked; draw(); });
+  $('opt').onclick = optimizeScan;
+  $('flagPos').onchange = e => { state.flagPos = e.target.value; if (state.flagPos === 'center' || state.flagPos === 'both') state.center = true; sync(); draw(); };
   $('mono').oninput = e => { state.mono = e.target.value; draw(); };
   $('cap').oninput = e => { state.cap = e.target.value; draw(); };
   $('ecc').onchange = e => { state.ecc = e.target.value; draw(); };
-  $('rst').onclick = () => { use('siniya_emeraude'); Object.assign(state, { frame: true, grid: true, relief: true, center: true, mono: '', ecc: 'H' }); sync(); draw(); toast('Reset to Siniya'); };
+  $('rst').onclick = () => { use('siniya_emeraude'); Object.assign(state, { frame: true, grid: true, relief: true, scanBoost: true, center: true, flagPos: 'center', mono: '', ecc: 'H' }); sync(); draw(); toast('Reset to Siniya'); };
   $('rnd').onclick = () => { const pk = a => a[Math.random() * a.length | 0]; use(pk(ALL_PRE).id); for (const k in OPT) state[k] = pk(OPT[k][1])[0]; sync(); draw(); toast('A new Algerian mosaic'); };
   $('dsvg').onclick = () => { if (!state.svg) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([state.svg], { type: 'image/svg+xml' })); a.download = 'zellidje-qr-dz.svg'; a.click(); toast('SVG downloaded'); };
   $('dpng').onclick = () => {
@@ -1112,8 +1312,8 @@ function init() {
     im.src = u;
   };
   $('csvg').onclick = () => { if (!state.svg) return; copyText(state.svg).then(() => toast('SVG code copied')).catch(() => toast('Copy blocked — use Download SVG')); };
-  $('lang').onclick = e => { const v = e.target.dataset.v; if (v) setLang(v); };
-  $('thm').onclick = e => { const v = e.target.dataset.v; if (v) setTheme(v, 1); };
+  $('lang').onclick = e => { const b = e.target.closest('.pbtn'); if (b) setLang(b.dataset.v); };
+  $('thm').onclick = e => { const b = e.target.closest('.pbtn'); if (b) setTheme(b.dataset.v, 1); };
 
   let st, sl;
   try { st = localStorage.getItem('zq-theme'); sl = localStorage.getItem('zq-lang'); } catch (e) {}
