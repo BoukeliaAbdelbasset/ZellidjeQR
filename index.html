@@ -593,7 +593,7 @@ function tile(s, x, y, h, r = 0, q = 0) {
 }
 
 /* Authentic ceramic inlay & strapwork micro-details per dark tile (solid ceramic body for crisp QR scanning) */
-function tileInlay(s, x, y, h, r, q) {
+function tileInlay0(s, x, y, h, r, q) {
   let gold = '', white = '', ribbon = '';
   if (s == 'entrelacs_rouge') {
     const k = h * .94;
@@ -636,6 +636,13 @@ function tileInlay(s, x, y, h, r, q) {
     gold += circ(x, y, h * .16);
   }
   return { gold, white, ribbon };
+}
+
+/* Enhanced inlay: an inner contour echoing each tile's own historic cut, like a hand-cut lead line */
+function tileInlay(s, x, y, h, r, q) {
+  const o = tileInlay0(s, x, y, h, r, q);
+  if (!o.white) o.white += tile(s, x, y, h * .58, r, q);
+  return o;
 }
 
 /* 15 Authentic Traditional Algerian Zellidje Master Patterns (9 reference motifs + 6 historic Algerian palace motifs) */
@@ -1251,7 +1258,7 @@ const prim = (r, c, n) => {
 };
 
 /* Authentic multi-layered Zellidje corner finder preserving strict 1:1:3:1:1 ISO QR scanner ratio */
-const finder = (ox, oy, c) => {
+const finder0 = (ox, oy, c) => {
   const o = c * 7, cx = ox + o / 2, cy = oy + o / 2;
   const rxMap = {
     siniya_emeraude: .9, entrelacs_rouge: .75, qasr_azur: .95, rosace_solaire: 1.4,
@@ -1294,6 +1301,10 @@ const finder = (ox, oy, c) => {
   return `<rect x="${f(ox)}" y="${f(oy)}" width="${f(o)}" height="${f(o)}" rx="${f(rx)}" fill="${state.p}"/>${miter}<rect x="${f(ox + c)}" y="${f(oy + c)}" width="${f(5 * c)}" height="${f(5 * c)}" rx="${f(rx * .6)}" fill="${state.bg}"/>${core}`;
 };
 
+/* Enhanced finder: gold rivets studded along the dark ring, clear of the 1:1:3:1:1 centre line */
+const finder = (ox, oy, c) => finder0(ox, oy, c) + [[2,.5],[5,.5],[.5,2],[6.5,2],[.5,5],[6.5,5],[2,6.5],[5,6.5]].map(([u, v]) =>
+  `<path d="${pts(starN(ox + u * c, oy + v * c, .21 * c, .6, 8))}" fill="${state.gd}" fill-opacity=".92"/>`).join('');
+
 /* Crisp ISO-compliant Zellidje 5x5 Alignment Pattern for fast skew correction on Version 2+ QR codes */
 const alignTile = (ox, oy, cxIdx, cyIdx, c) => {
   const x = ox + (cxIdx - 2) * c, y = oy + (cyIdx - 2) * c, cx = ox + (cxIdx + .5) * c, cy = oy + (cyIdx + .5) * c;
@@ -1332,7 +1343,7 @@ function strapFrieze(W, H, m) {
   return band(t, m, lh, 0) + band(t, H - m, lh, 0) + band(m, t, lv, 90) + band(W - m, t, lv, 90);
 }
 
-function frieze(W, H, t) {
+function frieze0(W, H, t) {
   const keyMap = {
     stars: 'khatam', sebka: 'sebka', zigzag: 'kabyle', arches: 'qalaa', lale: 'lale', khamsa: 'khamsa',
     siniya: 'siniya_emeraude', qasr: 'qasr_azur', rosace: 'rosace_solaire', qandil: 'qandil_noir'
@@ -1365,6 +1376,22 @@ function frieze(W, H, t) {
     o += `<path d="${pts(starN(x, y, 13.5, .66, cStar))}" fill="${state.fn}"/><circle cx="${f(x)}" cy="${f(y)}" r="4.6" fill="${state.bg}"/><circle cx="${f(x)}" cy="${f(y)}" r="2.8" fill="${state.gd}"/>`;
   }
   return o;
+}
+
+/* Enhanced frame: gold pearl beading, layered corner rosettes and keystone cartouches */
+function frieze(W, H, t) {
+  const o0 = frieze0(W, H, t), mb = t / 2 + 1, { gd, bg, p, s, fn } = state;
+  const pearl = (i, w) => `<rect x="${i}" y="${i}" width="${W - 2 * i}" height="${H - 2 * i}" rx="${Math.max(3, 26 - i)}" fill="none" stroke="${gd}" stroke-width="${w}" stroke-dasharray="0.1 ${f(w * 2)}" stroke-linecap="round"/>`;
+  const rose = (x, y) => `<path d="${pts(starN(x, y, 19, .82, 16))}" fill="${gd}" stroke="${bg}" stroke-width="1.2"/>`
+    + `<path d="${pts(starN(x, y, 14.6, .66, 8))}" fill="${fn}" stroke="${bg}" stroke-width="1.4"/>`
+    + `<path d="${pts(polyN(x, y, 8.4, 8, Math.PI / 8))}" fill="${bg}"/><path d="${pts(starN(x, y, 6.8, .62, 8, Math.PI / 8))}" fill="${s}"/>`
+    + `<circle cx="${f(x)}" cy="${f(y)}" r="2.2" fill="${gd}"/>`;
+  const key = (x, y) => `<path d="${pts(polyN(x, y, 13, 8, Math.PI / 8))}" fill="${bg}" stroke="${gd}" stroke-width="1.6"/>`
+    + `<path d="${pts(starN(x, y, 9.4, .62, 8))}" fill="${p}"/><path d="${pts(polyN(x, y, 3.6, 4, 0))}" fill="${gd}"/>`;
+  let e = pearl(3.5, 2.4) + pearl(41, 2.4);
+  for (const [x, y] of [[W / 2, mb], [W / 2, H - mb], [mb, H / 2], [W - mb, H / 2]]) e += key(x, y);
+  for (const [x, y] of [[mb, mb], [W - mb, mb], [mb, H - mb], [W - mb, H - mb]]) e += rose(x, y);
+  return o0 + `<g class="zanch" style="--d:160ms">${e}</g>`;
 }
 
 /* Exact official Flag of Algeria crescent path & 5-pointed star */
@@ -1409,7 +1436,7 @@ function emblem(cx, cy, e) {
 }
 
 /* Seamless 100x100 continuous Zellidje tilework <pattern> matching each exact Algerian motif */
-function zellijPatternBody(s) {
+function zellijPatternBody0(s) {
   const p = state.p, sc = state.s, fn = state.fn, gd = state.gd, bg = state.bg;
   /* Crisp micro ceramic specular sheen overlay on every 100x100 pattern unit */
   const sheen = `<path d="M0 0L100 0L0 100Z" fill="#fff" opacity=".06"/><path d="M100 100L100 0L0 100Z" fill="#000" opacity=".08"/>`;
@@ -1569,6 +1596,14 @@ function zellijPatternBody(s) {
   return `<rect width="100" height="100" fill="${p}"/>`
     + `<path d="${pts(starN(50, 50, 42, .68, 8))}" fill="${sc}" stroke="${bg}" stroke-width="2"/>`
     + `<path d="${pts(starN(50, 50, 17, .64, 8))}" fill="${gd}"/>` + sheen;
+}
+
+/* Enhanced pattern unit: gold lead-line star + octagon ring and corner diamonds that join across neighbouring units */
+function zellijPatternBody(s) {
+  const g = state.gd, dm = (x, y) => pts(polyN(x, y, 7, 4, 0));
+  return zellijPatternBody0(s)
+    + `<g fill="none" stroke="${g}" stroke-width=".9" opacity=".5"><path d="${pts(starN(50, 50, 31, .7, 8))}"/><path d="${pts(polyN(50, 50, 46, 8, Math.PI / 8))}"/></g>`
+    + `<path d="${dm(0, 0) + dm(100, 0) + dm(0, 100) + dm(100, 100)}" fill="${g}" opacity=".55"/>`;
 }
 
 /* Background plaster tessellation net strictly clipped inside QR matrix (protects ISO quiet zone) */
@@ -1860,13 +1895,13 @@ function init() {
   $('ecc').onchange = e => { state.ecc = e.target.value; draw(); };
   $('rst').onclick = () => { use('siniya_emeraude'); Object.assign(state, { frame: true, grid: true, relief: true, animBuild: true, scanBoost: true, center: true, flagPos: 'center', mono: '', ecc: 'H' }); sync(); draw(true); toast('Reset to Siniya'); };
   $('rnd').onclick = () => { const pk = a => a[Math.random() * a.length | 0]; use(pk(ALL_PRE).id); for (const k in OPT) state[k] = pk(OPT[k][1])[0]; sync(); draw(true); toast('A new Algerian mosaic'); };
-  $('dsvg').onclick = () => { if (!state.svg) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([state.svg], { type: 'image/svg+xml' })); a.download = 'zellidje-qr-dz.svg'; a.click(); toast('SVG downloaded'); };
+  $('dsvg').onclick = () => { if (!state.svg) return; const a = document.createElement('a'); saveFile('zellidje-qr-dz.svg', new Blob([state.svg], { type: 'image/svg+xml' })); toast('SVG downloaded'); };
   $('dpng').onclick = () => {
     if (!state.svg) return;
     const w = +$('px').value, vb = $('stage').querySelector('svg').viewBox.baseVal, h = Math.round(w * vb.height / vb.width), cv = document.createElement('canvas');
     cv.width = w; cv.height = h;
     const im = new Image(), u = URL.createObjectURL(new Blob([state.svg], { type: 'image/svg+xml;charset=utf-8' }));
-    im.onload = () => { const x = cv.getContext('2d'); x.fillStyle = state.bg; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(u); const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `zellidje-qr-dz-${w}.png`; a.click(); toast(T('PNG downloaded') + ` ${w}×${h}`); };
+    im.onload = () => { const x = cv.getContext('2d'); x.fillStyle = state.bg; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(u); cv.toBlob(b => { saveFile(`zellidje-qr-dz-${w}.png`, b); toast(T('PNG downloaded') + ` ${w}×${h}`); }, 'image/png'); };
     im.onerror = () => toast('PNG failed — try the SVG');
     im.src = u;
   };
@@ -1889,5 +1924,17 @@ function init() {
   };
   fields(); sync(); setLang(LG.includes(sl) ? sl : 'en'); draw(true);
 }
+async function saveFile(name, blob) {
+  try { const d = window.claude && await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } catch (e) { if (e && e.code === 'declined') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+}
 init();
+(() => {
+  const u = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="20" viewBox="0 0 48 20"><rect width="48" height="20" fill="#073b26"/>`
+    + `<path d="${pts(starN(12, 10, 9, .66, 8))}" fill="#c5922e"/><path d="${pts(starN(12, 10, 5, .6, 8, Math.PI / 8))}" fill="#006233"/><circle cx="12" cy="10" r="1.6" fill="#fbf8ef"/>`
+    + `<path d="${pts(polyN(36, 10, 8, 4, 0))}" fill="#d21034"/><path d="${pts(polyN(36, 10, 4.4, 4, 0))}" fill="#fbf8ef"/>`
+    + `<path d="M0 .6H48M0 19.4H48" stroke="#c5922e" stroke-width="1.2"/></svg>`;
+  const t = document.querySelector('.tile-strip');
+  if (t) t.style.cssText = 'height:20px;border-radius:6px;margin:0 0 18px;opacity:1;border:1px solid #c5922e88;background:url("data:image/svg+xml,' + encodeURIComponent(u) + '") repeat-x';
+})();
 </script></body></html>
